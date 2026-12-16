@@ -44,10 +44,15 @@ Firebase web API keys are not secrets. Access is controlled by the rules. The ru
 3. Share the session code or link. Participants type a name, pick a role and pick a group. You can also send each group its own link. The first person to join a group becomes its moderator (★). You or the moderator can hand the role to someone else.
 4. Move groups between stages from the dashboard (one group or all), or let each group's moderator do it. **Open** a group to see it as facilitator, with moderator powers and the right to edit the Delphi final table. **Join as participant** in a tab lets you take part yourself.
 5. The dashboard shows each group's progress and its total of saved Delphi estimates.
+6. **End session** (the Session card at the bottom of the dashboard) closes the workshop: groups see only their read-only summary, which they can still export, and nobody new can join. **Reopen session** undoes it.
+7. **Delete session** removes the session and all group work for good. You can do it from the dashboard or with × next to a session under **Your sessions** on the home page. Only a browser that holds the facilitator key can delete a session. Export the CSV summaries first if you need them.
+
+Ending a session is enforced by the app, not by the database rules. The rules still let anyone with the code write to the session.
 
 ## Data model (`scopelab/{CODE}`)
 ```
-title, caseText, modules[], sizes[], roles[], threshold, facKey
+title, lang, createdAt, caseText, modules[], sizes[], roles[], threshold, facKey
+endedAt (set while the session is ended)
 groups/{gid}/
   name, stage, moderator
   people/{pid}: name, role, seen, joined

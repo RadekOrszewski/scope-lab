@@ -27,6 +27,8 @@ h1,h2,h3{margin:0 0 10px}h2{font-size:18px}h3{font-size:15px}
 .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
 header .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
 .btn.sm{padding:6px 11px;font-size:12px}
+.btn.danger{background:#fff;border:1px solid var(--red);color:var(--red)}.btn.danger:hover{background:var(--red);color:#fff}
+.tag.x{background:#ececea;color:var(--muted)}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .lnk{border:0;background:none;font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:2px 0;text-decoration:underline;color:var(--navy)}
 input,select,textarea{font-family:Poppins,sans-serif;font-variant-numeric:tabular-nums;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:#fff;color:var(--navy);width:100%}
@@ -201,6 +203,14 @@ en: {
   th_group: 'Group', th_people: 'People', th_stage: 'Stage', th_mod: 'Moderator', th_progress: 'Progress', th_dtotal: 'Delphi total', nobody: 'nobody yet',
   progress: s => `${s.notes} notes · ${s.delivs} deliverables<br>Magic: round ${s.magic}, ${s.sized} sized · Delphi: ${s.saved}/${s.delivs} saved`,
   open: 'Open', delGroupT: 'Delete group', delGroupQ: n => `Delete ${n} and all its work?`,
+  sessT: 'Session', sessEnd: 'End session', sessReopen: 'Reopen session', sessDel: 'Delete session', endedTag: 'ended',
+  sessEndH: 'Ending closes the session for participants: groups see only their summary and nobody new can join. You can reopen it at any time.',
+  sessEndedH: t => `Ended ${t}. Groups see only their summary; nobody new can join.`,
+  sessDelH: 'Deleting removes the session and all group work for good. Export each group’s CSV summary first if you need it.',
+  endQ: c => `End session ${c}? Groups will see only their summary until you reopen it.`,
+  delSessQ: c => `Delete session ${c} and all its data? This cannot be undone.`,
+  sessEnded: 'Session ended', sessReopened: 'Session reopened', sessDeleted: 'Session deleted', sessGoneLocal: 'Session no longer exists — removed from your list',
+  endedT: 'This session has ended', endedJoinB: 'The facilitator has closed this session, so you can no longer join it.', endedGroupB: 'The facilitator has closed this session. You can still view and export your group’s summary.',
   settings: 'Case &amp; settings', caseLbl: 'Case for the groups (**bold** works)', modsLbl: 'Modules, in this order', sizesLbl: 'Magic Estimation sizes (comma-separated, smallest first)',
   rolesLbl: 'Delphi roles (comma-separated; participants can also type their own)', thLbl: 'Delphi: highlight differences above (%)', saveSettings: 'Save settings', settingsSaved: 'Settings saved',
   needModule: 'Choose at least one module', needSizes: 'Give at least two sizes', movedAll: m => 'All groups moved to ' + m,
@@ -262,18 +272,18 @@ en: {
   sumNote: 'Expected = (O + 4M + P) / 6 per role. Saved final estimates in black; averages of visible, not yet saved estimates in grey italics.',
   csvPath: 'Path', csvMagic: 'Magic size', csvTotal: 'Total', csvSaved: 'Final saved', yes: 'yes', no: 'no',
   roles: ['Developer', 'Mobile engineer', 'QA', 'Architect', 'Security'],
-  caseText: `**Case: OKI — zatrzymanie oszczędności i wzrost bazy klientów**
+  caseText: `**Case: OKI — retaining savings and growing the customer base**
 
-Bank chce wykorzystać wejście produktu **OKI** (Oszczędnościowe Konto Inwestycyjne), aby zatrzymać środki, które obecni klienci indywidualni przelewają dziś do innych banków. Produkt ma być prosty do otwarcia w kanałach cyfrowych, bezpieczny i zrozumiały dla osób o różnym poziomie wiedzy finansowej. Bank musi jednocześnie zachować zgodność z regulacjami, zasadami ochrony konsumenta, AML/KYC i wymaganiami bezpieczeństwa.
+The bank wants to use the launch of **OKI** (an investment savings account) to retain funds that existing individual customers currently transfer to other banks. The product should be easy to open through digital channels, safe and understandable for people with different levels of financial knowledge. The bank must also meet regulations, consumer-protection rules, AML/KYC obligations and security requirements.
 
-Zarząd wyznaczył dwa mierzalne rezultaty biznesowe:
+The board has set two measurable business outcomes:
 
-- do końca **Q1 2027** OKI ma założyć **40% obecnych klientów indywidualnych posiadających rachunek**;
-- w okresie **Q1–Q2 2027** bank ma pozyskać **50 000 nowych klientów**.
+- by the end of **Q1 2027**, **40% of existing individual customers who hold an account** should open OKI;
+- during **Q1–Q2 2027**, the bank should acquire **50,000 new customers**.
 
-Sukces nie oznacza wyłącznie liczby otwartych kont. Bank chce ograniczyć odpływ środków do innych banków, doprowadzić do faktycznego zasilenia OKI i zapewnić klientom dobrą obsługę po otwarciu produktu. W inicjatywę zaangażowane będą m.in. kanały cyfrowe, oddziały, contact center, marketing, sprzedaż, ryzyko, compliance, bezpieczeństwo, operacje i zespoły technologiczne. Zakres, priorytety i rozwiązania nie są jeszcze ustalone.
+Success is not only the number of opened accounts. The bank wants to reduce funds flowing to other banks, achieve actual funding of OKI and provide a good experience after opening the product. Digital channels, branches, contact center, marketing, sales, risk, compliance, security, operations and technology teams will be involved. The scope, priorities and solutions have not yet been decided.
 
-**Przebieg pracy grupy:** najpierw zapiszcie na tablicy jeden wspólny **cel** wynikający z powyższego opisu, zachowując mierniki i terminy. Następnie określcie **aktorów**, którzy mogą pomóc w osiągnięciu celu albo go zablokować. Dopiero potem, bez gotowych podpowiedzi w case’ie, wypracujcie dla każdego aktora jego **cel / oczekiwaną zmianę zachowania**, a następnie własne **produkty (deliverables)**, które mogą tę zmianę wywołać.`
+**Group activity:** first record one shared **goal** from this description on the board, keeping the measures and time frames. Then identify the **actors** who can help achieve the goal or block it. Only after that, without ready-made answers in the case, create each actor’s **goal / desired behaviour change**, and then your own **deliverables** that could cause that change.`
 },
 pl: {
   appSub: 'Scope Lab · dekompozycja i estymacja', loading: 'Ładowanie…', copied: 'Skopiowano', copyThis: 'Skopiuj:', home: 'Start', facTag: 'facylitator', facName: 'Facylitator', empty: '(pusta)',
@@ -294,6 +304,14 @@ pl: {
   th_group: 'Grupa', th_people: 'Osoby', th_stage: 'Etap', th_mod: 'Moderator', th_progress: 'Postęp', th_dtotal: 'Suma Delphi', nobody: 'jeszcze nikogo',
   progress: s => `Notatki: ${s.notes} · produkty: ${s.delivs}<br>Magic: runda ${s.magic}, z rozmiarem: ${s.sized} · Delphi: zapisane ${s.saved}/${s.delivs}`,
   open: 'Otwórz', delGroupT: 'Usuń grupę', delGroupQ: n => `Usunąć grupę „${n}” i całą jej pracę?`,
+  sessT: 'Sesja', sessEnd: 'Zakończ sesję', sessReopen: 'Wznów sesję', sessDel: 'Usuń sesję', endedTag: 'zakończona',
+  sessEndH: 'Zakończenie zamyka sesję dla uczestników: grupy widzą tylko swoje podsumowanie, a nikt nowy nie może dołączyć. Możesz ją w każdej chwili wznowić.',
+  sessEndedH: t => `Zakończona ${t}. Grupy widzą tylko swoje podsumowanie; nikt nowy nie może dołączyć.`,
+  sessDelH: 'Usunięcie trwale kasuje sesję i całą pracę grup. Jeśli potrzebujesz wyników, najpierw wyeksportuj CSV z podsumowania każdej grupy.',
+  endQ: c => `Zakończyć sesję ${c}? Do czasu wznowienia grupy będą widzieć tylko swoje podsumowanie.`,
+  delSessQ: c => `Usunąć sesję ${c} i wszystkie jej dane? Tego nie da się cofnąć.`,
+  sessEnded: 'Sesja zakończona', sessReopened: 'Sesja wznowiona', sessDeleted: 'Sesja usunięta', sessGoneLocal: 'Ta sesja już nie istnieje — usunięto ją z listy',
+  endedT: 'Ta sesja została zakończona', endedJoinB: 'Facylitator zamknął tę sesję, więc nie można już do niej dołączyć.', endedGroupB: 'Facylitator zamknął tę sesję. Nadal możesz przejrzeć i wyeksportować podsumowanie swojej grupy.',
   settings: 'Case i ustawienia', caseLbl: 'Case dla grup (działa **pogrubienie**)', modsLbl: 'Moduły, w tej kolejności', sizesLbl: 'Rozmiary w Magic Estimation (po przecinku, od najmniejszego)',
   rolesLbl: 'Role w Delphi (po przecinku; uczestnicy mogą też wpisać własną)', thLbl: 'Delphi: wyróżniaj różnice powyżej (%)', saveSettings: 'Zapisz ustawienia', settingsSaved: 'Zapisano ustawienia',
   needModule: 'Wybierz co najmniej jeden moduł', needSizes: 'Podaj co najmniej dwa rozmiary', movedAll: m => 'Wszystkie grupy przeniesione do: ' + m,
@@ -348,18 +366,18 @@ pl: {
   sumNote: 'Oczekiwana = (O + 4M + P) / 6 dla każdej roli. Zapisane ostateczne estymaty na czarno; średnie z widocznych, jeszcze niezapisanych estymat szarą kursywą.',
   csvPath: 'Ścieżka', csvMagic: 'Rozmiar Magic', csvTotal: 'Suma', csvSaved: 'Zapisane', yes: 'tak', no: 'nie',
   roles: ['Programista', 'Inżynier mobile', 'Tester (QA)', 'Architekt', 'Bezpieczeństwo'],
-  caseText: `**Case: OKI — retaining savings and growing the customer base**
+  caseText: `**Case: OKI — zatrzymanie oszczędności i wzrost bazy klientów**
 
-The bank wants to use the launch of **OKI** (an investment savings account) to retain funds that existing individual customers currently transfer to other banks. The product should be easy to open through digital channels, safe and understandable for people with different levels of financial knowledge. The bank must also meet regulations, consumer-protection rules, AML/KYC obligations and security requirements.
+Bank chce wykorzystać wejście produktu **OKI** (Oszczędnościowe Konto Inwestycyjne), aby zatrzymać środki, które obecni klienci indywidualni przelewają dziś do innych banków. Produkt ma być prosty do otwarcia w kanałach cyfrowych, bezpieczny i zrozumiały dla osób o różnym poziomie wiedzy finansowej. Bank musi jednocześnie zachować zgodność z regulacjami, zasadami ochrony konsumenta, AML/KYC i wymaganiami bezpieczeństwa.
 
-The board has set two measurable business outcomes:
+Zarząd wyznaczył dwa mierzalne rezultaty biznesowe:
 
-- by the end of **Q1 2027**, **40% of existing individual customers who hold an account** should open OKI;
-- during **Q1–Q2 2027**, the bank should acquire **50,000 new customers**.
+- do końca **Q1 2027** OKI ma założyć **40% obecnych klientów indywidualnych posiadających rachunek**;
+- w okresie **Q1–Q2 2027** bank ma pozyskać **50 000 nowych klientów**.
 
-Success is not only the number of opened accounts. The bank wants to reduce funds flowing to other banks, achieve actual funding of OKI and provide a good experience after opening the product. Digital channels, branches, contact center, marketing, sales, risk, compliance, security, operations and technology teams will be involved. The scope, priorities and solutions have not yet been decided.
+Sukces nie oznacza wyłącznie liczby otwartych kont. Bank chce ograniczyć odpływ środków do innych banków, doprowadzić do faktycznego zasilenia OKI i zapewnić klientom dobrą obsługę po otwarciu produktu. W inicjatywę zaangażowane będą m.in. kanały cyfrowe, oddziały, contact center, marketing, sprzedaż, ryzyko, compliance, bezpieczeństwo, operacje i zespoły technologiczne. Zakres, priorytety i rozwiązania nie są jeszcze ustalone.
 
-**Group activity:** first record one shared **goal** from this description on the board, keeping the measures and time frames. Then identify the **actors** who can help achieve the goal or block it. Only after that, without ready-made answers in the case, create each actor’s **goal / desired behaviour change**, and then your own **deliverables** that could cause that change.`
+**Przebieg pracy grupy:** najpierw zapiszcie na tablicy jeden wspólny **cel** wynikający z powyższego opisu, zachowując mierniki i terminy. Następnie określcie **aktorów**, którzy mogą pomóc w osiągnięciu celu albo go zablokować. Dopiero potem, bez gotowych podpowiedzi w case’ie, wypracujcie dla każdego aktora jego **cel / oczekiwaną zmianę zachowania**, a następnie własne **produkty (deliverables)**, które mogą tę zmianę wywołać.`
 }
 };
 function t(k, ...a) { const d = I18N[LANG] || I18N.en; const v = d[k] !== undefined ? d[k] : I18N.en[k]; return typeof v === 'function' ? v(...a) : (v ?? k); }
@@ -515,6 +533,19 @@ const notFound = code => `<div class="card narrow"><h2>${t('nfT')}</h2><p class=
    HOME
    ===================================================================== */
 function mySessions() { try { return JSON.parse(localStorage.getItem('scopelab-mysessions') || '[]'); } catch (e) { return []; } }
+function patchMySession(code, patch) {
+  const list = mySessions().map(s => s.code === code ? (patch ? { ...s, ...patch } : null) : s).filter(Boolean);
+  localStorage.setItem('scopelab-mysessions', JSON.stringify(list));
+}
+// Deletes a session for good, but only when this browser holds its facilitator key.
+async function deleteSession(code, key) {
+  const path = `${ROOT}/${code}`, cur = await DB.get(path + '/facKey');
+  if (cur && cur !== key) return 'notowner';
+  if (cur) await DB.set(path, null);
+  patchMySession(code, null);
+  localStorage.removeItem('scopelab-fac-' + code);
+  return cur ? 'deleted' : 'gone';
+}
 function renderHome() {
   setHeader('');
   const mine = mySessions();
@@ -533,7 +564,7 @@ function renderHome() {
         <option value="impact,magic">${t('f_im')}</option></select>
       <label class="f">${t('nGroups')}</label><input id="cg" type="number" min="1" max="12" value="3" style="max-width:120px">
       <div style="margin-top:14px"><button class="btn" data-act="create">${t('create')}</button></div>
-      ${mine.length ? `<h3 style="margin-top:18px">${t('yourSessions')}</h3>` + mine.slice(0, 8).map(s => `<div class="row between small" style="padding:4px 0;border-bottom:1px solid var(--line)"><span><b class="mono">${esc(s.code)}</b> · ${esc(s.title)} <span class="muted">${timeStr(s.at)}</span></span><a href="#/f/${esc(s.code)}/${esc(s.key)}">${t('openDash')}</a></div>`).join('') : ''}
+      ${mine.length ? `<h3 style="margin-top:18px">${t('yourSessions')}</h3>` + mine.slice(0, 8).map(s => `<div class="row between small" style="padding:4px 0;border-bottom:1px solid var(--line)"><span><b class="mono">${esc(s.code)}</b> · ${esc(s.title)} <span class="muted">${timeStr(s.at)}</span>${s.ended ? ` <span class="tag x">${t('endedTag')}</span>` : ''}</span><span class="row" style="gap:10px"><a href="#/f/${esc(s.code)}/${esc(s.key)}">${t('openDash')}</a><button class="btn sm ghost" data-act="delsess" data-code="${esc(s.code)}" data-key="${esc(s.key)}" title="${esc(t('sessDel'))}" aria-label="${esc(t('sessDel'))} ${esc(s.code)}">×</button></span></div>`).join('') : ''}
     </div>
   </div>
   <div class="card"><h2>${t('how')}</h2><div class="steps3">
@@ -581,10 +612,18 @@ function renderFac() {
         <div><div class="small muted">${t('joinWith')}</div><div class="row"><span class="code-big">${esc(App.code)}</span><input readonly id="joinUrl" value="${esc(joinUrl(App.code))}" style="width:320px"><button class="btn sm ghost" data-act="copy" data-text="${esc(joinUrl(App.code))}">${t('copyLink')}</button></div></div></div></div>
       <div class="card"><div class="row between"><h2>${t('groups')}</h2><div class="row"><span class="small muted">${t('moveAll')}</span><select id="allStage" data-chg="allstage" style="width:auto"></select><button class="btn sm" data-act="addg">${t('addGroup')}</button></div></div><div id="glist" style="overflow-x:auto"></div></div>
       <div class="card" id="setCard"></div>
+      <div class="card" id="sessCard"></div>
     </div>`;
     renderSettings();
   }
   $('#ftitle').textContent = s.title || '';
+  const ended = !!s.endedAt;
+  $('#sessCard').innerHTML = `<h2>${t('sessT')}${ended ? ` <span class="tag x">${t('endedTag')}</span>` : ''}</h2>
+    <div class="grid2"><div><p class="small muted">${ended ? t('sessEndedH', esc(timeStr(s.endedAt))) : t('sessEndH')}</p>
+      <button class="btn ${ended ? 'y' : ''}" data-act="${ended ? 'reopensess' : 'endsess'}">${t(ended ? 'sessReopen' : 'sessEnd')}</button></div>
+    <div><p class="small muted">${t('sessDelH')}</p><button class="btn danger" data-act="delsess">${t('sessDel')}</button></div></div>`;
+  const entry = mySessions().find(x => x.code === App.code);
+  if (entry && !!entry.ended !== ended) patchMySession(App.code, { ended });
   $('#allStage').innerHTML = `<option value="">${t('choose')}</option>` + modulesOf().map(m => `<option value="${m}">${modName(m)}</option>`).join('');
   keepFocus(() => { $('#glist').innerHTML = groupsTable(); });
 }
@@ -624,11 +663,14 @@ function renderSettings() {
    ===================================================================== */
 function openJoin(code) {
   App.code = code;
-  App.unsub = DB.on(`${ROOT}/${code}`, s => { App.sess = s; if (!s) { $('#app').innerHTML = notFound(code); return; } if (!$('#joinRoot')) renderJoin(null); else paintJoinGroups(); });
+  App.unsub = DB.on(`${ROOT}/${code}`, s => { App.sess = s; if (!s) { $('#app').innerHTML = notFound(code); return; } if (joinStale()) renderJoin(null); else paintJoinGroups(); });
 }
+// The join screen must be redrawn when it is missing, or when the session was ended or reopened under it.
+const joinStale = () => App.sess && App.sess.endedAt ? !$('#joinEnded') : !$('#joinRoot');
 function renderJoin(preG) {
   const s = App.sess, roles = rolesOf();
   setHeader(`<span class="badge">${esc(App.code)}</span>`);
+  if (s.endedAt) { $('#app').innerHTML = `<div class="card narrow" id="joinEnded"><div class="muted small">${t('sessionC', esc(App.code))} · ${esc(s.title)}</div><h2>${t('endedT')}</h2><p class="muted">${t('endedJoinB')}</p><a class="btn" href="#/">${t('home')}</a></div>`; return; }
   $('#app').innerHTML = `${banner()}<div class="card narrow" id="joinRoot"><div class="muted small">${t('sessionC', esc(App.code))}</div><h2>${esc(s.title)}</h2>
     <label class="f">${t('yourName')}</label><input id="jn" value="${esc(localStorage.getItem('scopelab-name') || '')}" maxlength="40">
     <label class="f">${t('yourRoleJ')}</label><select id="jr" data-chg="jrole">${roles.map(r => `<option ${localStorage.getItem('scopelab-role') === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}<option value="__other">${t('other')}</option></select>
@@ -650,6 +692,7 @@ async function doJoin() {
   if (!name) { toast(t('needName')); $('#jn').focus(); return; }
   if (!role) { toast(t('needRole')); return; }
   if (!gid) { toast(t('needGroup')); return; }
+  if (App.sess.endedAt) { renderJoin(gid); return; }
   App.gid = gid;
   const g = grp(), ppl = (g && g.people) || {};
   const pid = Object.keys(ppl).find(k => ppl[k] && (ppl[k].name || '').trim().toLowerCase() === name.toLowerCase()) || uid(8);
@@ -670,7 +713,7 @@ function openGroup(code, gid) {
   App.unsub = DB.on(`${ROOT}/${code}`, s => {
     App.sess = s;
     if (!s || !grp()) { $('#app').innerHTML = notFound(code); return; }
-    if (!me() && (!isFac() || App.forceJoin)) { if (!$('#joinRoot')) renderJoin(gid); else paintJoinGroups(); return; }
+    if (!me() && (!isFac() || App.forceJoin)) { if (joinStale()) renderJoin(gid); else paintJoinGroups(); return; }
     renderGroup();
   });
   const beat = () => { const pid = me(), g = grp(); if (pid && g && g.people && g.people[pid]) DB.set(GP(`people/${pid}/seen`), Date.now()); };
@@ -685,7 +728,7 @@ function renderGroup() {
       <div class="card gtop"><div class="row between"><div><div class="muted small">${esc(s.title)} · ${t('sessionL', esc(App.code))}</div><h2 id="gname"></h2></div><div id="gpeople" class="row"></div></div>
         <details class="case" id="caseBox"><summary>${t('caseT')}</summary><div class="casetxt" id="caseText"></div></details>
         <div class="row between" style="margin-top:12px"><div class="tabs" id="tabs"></div><div id="gctl" class="row ctl"></div></div></div>
-      <div id="content"></div></div>`;
+      <div id="gEnded"></div><div id="content"></div></div>`;
     if (!sessionStorage.getItem('scopelab-caseseen-' + k)) { $('#caseBox').open = true; sessionStorage.setItem('scopelab-caseseen-' + k, '1'); }
   }
   setHeader(`<span class="badge">${esc(App.code)}</span>${isFac() ? `<span class="tag c">${t('facTag')}</span>` : ''}`);
@@ -693,13 +736,18 @@ function renderGroup() {
   $('#caseText').innerHTML = md(s.caseText || '');
   $('#gpeople').innerHTML = peopleOf(g).map(([id, p]) => `<span class="pchip ${online(p) ? 'on' : ''} ${id === pid ? 'me' : ''}">${g.moderator === id ? '★ ' : ''}${esc(p.name)} <small>${esc(p.role || '')}</small></span>`).join('');
   const stage = mods.includes(g.stage) ? g.stage : mods[0];
-  const tabs = [...mods, 'summary'];
-  if (stage !== App.lastStage) { App.lastStage = stage; App.tab = stage; }
-  if (!tabs.includes(App.tab)) App.tab = stage;
-  $('#tabs').innerHTML = tabs.map(x => `<button class="${App.tab === x ? 'on' : ''}" data-act="tab" data-tab="${x}">${x === 'summary' ? t('summary') : modName(x)}${x === stage ? `<span class="now" title="${esc(t('groupHereT'))}"></span>` : ''}</button>`).join('');
+  // An ended session is read-only: only the summary is shown, and the group controls are hidden.
+  const ended = !!s.endedAt;
+  $('#gEnded').innerHTML = ended ? `<div class="banner"><b>${t('endedT')}.</b> ${t('endedGroupB')}</div>` : '';
+  if (ended && App.modalKind) closeModal();
+  const tabs = ended ? ['summary'] : [...mods, 'summary'];
+  if (ended) App.lastStage = null; // so that reopening sends the group back to its stage
+  else if (stage !== App.lastStage) { App.lastStage = stage; App.tab = stage; }
+  if (!tabs.includes(App.tab)) App.tab = ended ? 'summary' : stage;
+  $('#tabs').innerHTML = tabs.map(x => `<button class="${App.tab === x ? 'on' : ''}" data-act="tab" data-tab="${x}">${x === 'summary' ? t('summary') : modName(x)}${x === stage && !ended ? `<span class="now" title="${esc(t('groupHereT'))}"></span>` : ''}</button>`).join('');
   const ppl = peopleOf(g);
   keepFocus(() => {
-    $('#gctl').innerHTML = mod
+    $('#gctl').innerHTML = ended ? '' : mod
       ? `${mods.length > 1 ? `<span class="small muted">${t('groupStage')}</span><select id="gstage" data-chg="stage">${mods.map(m => `<option value="${m}" ${stage === m ? 'selected' : ''}>${modName(m)}</option>`).join('')}</select>` : ''}
          <span class="small muted">${t('moderator')}</span><select id="gmodsel" data-chg="mod"><option value="">—</option>${ppl.map(([id, p]) => `<option value="${id}" ${g.moderator === id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>${!pid ? `<button class="btn sm ghost" data-act="asparticipant" title="${esc(t('joinAsPT'))}">${t('joinAsP')}</button>` : ''}`
       : `<span class="small muted">${t('modIs')} <b>${esc(nameOf(g.moderator))}</b></span>${!g.moderator || !online(g.people && g.people[g.moderator]) ? ` <button class="btn sm ghost" data-act="claimmod">${t('becomeMod')}</button>` : ''}`;
@@ -1204,6 +1252,17 @@ const ACT = {
     DB.set(SP('groups/g' + i), { name: t('groupN', i), stage: modulesOf()[0] });
   },
   delg(el) { const g = App.sess.groups[el.dataset.gid]; if (confirm(t('delGroupQ', g.name))) DB.set(SP('groups/' + el.dataset.gid), null); },
+  endsess() { if (confirm(t('endQ', App.code))) DB.set(SP('endedAt'), Date.now()).then(() => toast(t('sessEnded'))); },
+  reopensess() { DB.set(SP('endedAt'), null).then(() => toast(t('sessReopened'))); },
+  // From the dashboard (current session) or from "Your sessions" on the home page (data-code / data-key).
+  async delsess(el) {
+    const code = el.dataset.code || App.code, key = el.dataset.key || localStorage.getItem('scopelab-fac-' + code);
+    if (!code || !confirm(t('delSessQ', code))) return;
+    if (App.code === code && App.unsub) { App.unsub(); App.unsub = null; } // stop listening before the data disappears
+    const res = await deleteSession(code, key);
+    toast(t(res === 'deleted' ? 'sessDeleted' : res === 'gone' ? 'sessGoneLocal' : 'facNeedT'));
+    if (location.hash === '#/' || location.hash === '') renderHome(); else location.hash = '#/';
+  },
   // group
   tab(el) { App.tab = el.dataset.tab; renderGroup(); },
   asparticipant() { App.forceJoin = true; renderJoin(App.gid); },
