@@ -170,12 +170,11 @@ td.wide{background:#fff3cd}
 const CFG = window.FIREBASE_CONFIG || {};
 const FB_SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
 const ROOT = 'scopelab';               // database root: scopelab/{CODE}
-const DEF = { sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'], threshold: 30 };
+const DEF = { sizes: ['XS', 'S', 'L', 'XXL'], threshold: 30 };
 const MOD_ORDER = ['impact', 'magic', 'delphi'];
 const LEVELS = ['goal', 'actor', 'impact', 'deliv'];
 const LANE_X = [40, 330, 620, 910];
 const NW = 210;
-const SIZE_W = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89];
 
 /* =====================================================================
    I18N (EN / PL)
@@ -245,7 +244,7 @@ en: {
   yourCards: n => `Your cards (${n})`, allPlaced: 'All your cards are placed ✔ — you can still move them between columns.', waitDeal: 'Waiting for the moderator to deal the cards.',
   notPlaced: 'Not placed', notSized: 'Not sized', sizeOpt: 'size…', ownerOpt: 'owner…', dealtTo: n => 'Dealt to ' + n, you: 'you',
   hiddenOps: n => `🔒 ${n} hidden opinion${n > 1 ? 's' : ''}`, editView: 'Edit my view', seeAs: 'I see it as…',
-  loadLine: (nm, n, p) => `<b>${nm}</b> · ${n} item${n === 1 ? '' : 's'} · ${p} pts`, ptsNote: l => `Points use a Fibonacci weight per size (${l}) to compare workload.`,
+  loadLine: (nm, n, b) => `<b>${nm}</b> · ${n} item${n === 1 ? '' : 's'}${b ? ' · ' + b : ''}`,
   onlyOwn: 'You can place only your own cards in round 1.', nobodyYet: 'Nobody has joined this group yet.', noToDeal: 'No deliverables to deal.',
   dealUnQ: n => `Deal ${n} undealt card(s) to the people who have the fewest? (Choose Cancel to keep it as it is.)`, redealQ: 'Deal all cards again, randomly? Sizes already placed are kept.',
   dealtToast: n => `Cards dealt to ${n} ${n === 1 ? 'person' : 'people'}`, replaceOwnersQ: 'Replace the current owners with a balanced suggestion?',
@@ -341,7 +340,7 @@ pl: {
   yourCards: n => `Twoje karty (${n})`, allPlaced: 'Wszystkie Twoje karty są rozłożone ✔ — nadal możesz przenosić je między kolumnami.', waitDeal: 'Czekamy, aż moderator rozda karty.',
   notPlaced: 'Nierozłożone', notSized: 'Bez rozmiaru', sizeOpt: 'rozmiar…', ownerOpt: 'właściciel…', dealtTo: n => 'Karta dla: ' + n, you: 'Ty',
   hiddenOps: n => `🔒 ukryte opinie: ${n}`, editView: 'Zmień moje zdanie', seeAs: 'Widzę to jako…',
-  loadLine: (nm, n, p) => `<b>${nm}</b> · produkty: ${n} · ${p} pkt`, ptsNote: l => `Punkty to waga Fibonacciego dla każdego rozmiaru (${l}), żeby porównać obciążenie.`,
+  loadLine: (nm, n, b) => `<b>${nm}</b> · produkty: ${n}${b ? ' · ' + b : ''}`,
   onlyOwn: 'W rundzie 1 możesz rozkładać tylko swoje karty.', nobodyYet: 'Nikt jeszcze nie dołączył do tej grupy.', noToDeal: 'Brak produktów do rozdania.',
   dealUnQ: n => `Rozdać nierozdane karty (${n}) osobom, które mają ich najmniej? (Anuluj = zostaw bez zmian.)`, redealQ: 'Rozdać wszystkie karty od nowa, losowo? Rozłożone już rozmiary zostaną.',
   dealtToast: n => `Karty rozdane (osoby: ${n})`, replaceOwnersQ: 'Zastąpić obecnych właścicieli zrównoważoną propozycją?',
@@ -991,8 +990,8 @@ function renderMagic() {
     };
     const np = items.filter(d => !finalSize(d));
     html += `<div class="mcols" style="--n:${n + (np.length ? 1 : 0)}">${np.length ? col('', t('notSized'), np, d => ({ drag: can, extra: extra(d), below: opinions(d) }), 'np') : ''}${sizes.map(s => col(s, s, items.filter(d => finalSize(d) === s), d => ({ drag: can, extra: extra(d), below: opinions(d) }))).join('')}</div>`;
-    const load = ppl.map(([id, p]) => { const ds = items.filter(d => fin[d] && fin[d].owner === id); const pts = ds.reduce((a, d) => a + (SIZE_W[sizes.indexOf(finalSize(d))] || 0), 0); return `<span>${t('loadLine', esc(p.name), ds.length, pts)}</span>`; });
-    html += `<div class="load">${load.join('')}</div><p class="small muted">${t('ptsNote', sizes.map((s, i) => `${esc(s)}=${SIZE_W[i] || '?'}`).join(', '))}</p>`;
+    const load = ppl.map(([id, p]) => { const ds = items.filter(d => fin[d] && fin[d].owner === id); const by = sizes.map(s => [s, ds.filter(d => finalSize(d) === s).length]).filter(([, k]) => k).map(([s, k]) => `${k}×${esc(s)}`).join(', '); return `<span>${t('loadLine', esc(p.name), ds.length, by)}</span>`; });
+    html += `<div class="load">${load.join('')}</div>`;
   }
   keepFocus(() => { c.innerHTML = html; });
 }
@@ -1032,7 +1031,7 @@ function suggestDistribution() {
   const ppl = peopleOf(g).map(([id]) => id);
   if (!ppl.length) return;
   if (items.some(d => fin[d] && fin[d].owner) && !confirm(t('replaceOwnersQ'))) return;
-  const w = d => SIZE_W[sizes.indexOf((fin[d] && fin[d].size) || (est[d] && est[d].size))] || 1;
+  const w = d => { const i = sizes.indexOf((fin[d] && fin[d].size) || (est[d] && est[d].size)); return i < 0 ? 1 : 2 ** i; };
   const load = {}; ppl.forEach(p => load[p] = 0);
   const upd = {};
   items.slice().sort((a, b) => w(b) - w(a)).forEach(d => { const p = shuffle(ppl).sort((a, b) => load[a] - load[b])[0]; load[p] += w(d); upd[`${d}/owner`] = p; });
