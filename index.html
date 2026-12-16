@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean Agile Ninja - Scope Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Crect x='7' y='8' width='8' height='6' rx='1.5' fill='%23fadd10'/%3E%3Crect x='17' y='18' width='8' height='6' rx='1.5' fill='%23fff'/%3E%3Cpath d='M15 11 C20 11 15 21 17 21' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+<script src="firebase-config.js"></script>
+<style>
+:root{--navy:#111111;--navy2:#3a3a3a;--yellow:#fadd10;--bg:#f4f4f1;--card:#fff;--line:#e3e3de;--muted:#6b6b66;--red:#e5484d;--green:#1e9e63;--paleY:#fffbe0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--navy)}
+.mono{font-variant-numeric:tabular-nums}
+a{color:var(--navy)}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;gap:12px;padding:12px 20px;position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.03em;font-size:15px;display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}.logo b{color:var(--yellow)}.logo>span{font-weight:400;opacity:.8}
+.logo .lg{background:#fff;border-radius:8px;padding:4px 8px;display:flex;align-items:center}.logo .lg img{height:26px;width:auto;display:block}.logo .lgt{display:none}
+.badge{font-variant-numeric:tabular-nums;background:var(--yellow);color:var(--navy);padding:3px 8px;border-radius:6px;font-size:13px;font-weight:600}
+main{max-width:1440px;margin:0 auto;padding:20px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.narrow{max-width:560px;margin-left:auto;margin-right:auto}
+h1,h2,h3{margin:0 0 10px}h2{font-size:18px}h3{font-size:15px}
+.btn{font-family:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--navy);color:#fff;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.y{background:var(--yellow);color:var(--navy)}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:var(--navy)}
+header .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn.sm{padding:6px 11px;font-size:12px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.lnk{border:0;background:none;font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:2px 0;text-decoration:underline;color:var(--navy)}
+input,select,textarea{font-family:Poppins,sans-serif;font-variant-numeric:tabular-nums;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:#fff;color:var(--navy);width:100%}
+input:disabled,select:disabled{background:#efefea;color:var(--muted)}
+input[type=radio],input[type=checkbox]{width:auto}
+label.f{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-top:2px solid var(--navy)}
+.muted{color:var(--muted)}.small{font-size:12px}
+.banner{background:#fff3cd;border:1px solid #f1d77a;padding:8px 12px;border-radius:10px;font-size:13px;margin-bottom:14px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.code-big{font-variant-numeric:tabular-nums;font-size:34px;font-weight:700;letter-spacing:.15em;background:var(--navy);color:var(--yellow);padding:4px 16px;border-radius:12px;display:inline-block}
+.tag{font-size:11px;padding:2px 7px;border-radius:5px;background:var(--bg);white-space:nowrap;font-weight:600}
+.tag.c{background:var(--yellow)}.tag.g{background:#dff3e7;color:#14653f}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.step3{background:var(--bg);border-radius:12px;padding:14px}.step3 b{display:block;margin-bottom:4px}
+.step3 .n{display:inline-block;background:var(--navy);color:var(--yellow);border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-weight:700;margin-right:6px;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-start;justify-content:center;padding:40px 12px;overflow:auto;z-index:50}
+.modal.on{display:flex}.modal>.card{max-width:640px;width:100%}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+#toast.on{opacity:1}
+/* group shell */
+.gtop h2{margin:0}
+.pchip{font-size:12px;background:var(--bg);border-radius:20px;padding:3px 10px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.pchip:before{content:'';width:8px;height:8px;border-radius:50%;background:#c8c8c2}
+.pchip.on:before{background:var(--green)}
+.pchip small{color:var(--muted)}
+.pchip.me{outline:2px solid var(--yellow)}
+details.case{margin-top:10px;background:var(--bg);border-radius:10px;padding:8px 12px}
+details.case summary{cursor:pointer;font-weight:600;font-size:13px}
+.casetxt{font-size:14px;line-height:1.55;max-width:1000px;padding:6px 0}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
+.tabs button{border:0;background:#fff;padding:9px 14px;font-family:inherit;font-weight:600;cursor:pointer;color:var(--navy);font-size:13px}
+.tabs button.on{background:var(--navy);color:var(--yellow)}
+.tabs button .now{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:6px;vertical-align:middle}
+.ctl select{width:auto;min-width:140px}
+/* impact board */
+.toolbar{padding:10px 14px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #111}
+#bwrap{position:relative;height:calc(100vh - 300px);min-height:460px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:#fbfbf8}
+#bsizer{position:relative}
+#board{position:absolute;left:0;top:0;transform-origin:0 0;background-image:radial-gradient(#d9d9d2 1px,transparent 1px);background-size:22px 22px;cursor:grab}
+#board.panning{cursor:grabbing}
+#links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:1}
+#links path.ln{fill:none;stroke:#111;stroke-width:2;pointer-events:stroke;cursor:pointer}
+#links path.ln:hover{stroke:var(--red);stroke-width:3.5}
+#links path.tmp{fill:none;stroke:#111;stroke-width:2;stroke-dasharray:6 4}
+.lane{position:absolute;top:0;bottom:0;width:250px;border-left:1px dashed #deded7;padding:10px 12px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b0b0a8;pointer-events:none}
+.note{position:absolute;width:210px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.14);padding:6px 9px 8px;background:#fff;border:2px solid transparent;z-index:2}
+.note.dragging{z-index:5;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.note.fresh{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+.nh{display:flex;align-items:center;gap:4px;cursor:move;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;opacity:.85;user-select:none;touch-action:none;padding-bottom:2px}
+.nh .nt{flex:1}
+.nb{background:rgba(127,127,127,.22);border-radius:10px;padding:1px 6px;font-size:10px;letter-spacing:0}
+.nbtn{border:0;background:transparent;font:inherit;font-size:16px;line-height:1;cursor:pointer;color:inherit;padding:0 3px;opacity:.65}.nbtn:hover{opacity:1}
+.note textarea{border:0;background:transparent;resize:none;padding:2px 0;font-weight:600;font-size:13px;overflow:hidden;color:inherit;border-radius:0;line-height:1.35}
+.note textarea:focus{outline:none}
+.hdl{position:absolute;right:-9px;top:50%;margin-top:-8px;width:16px;height:16px;border-radius:50%;background:var(--yellow);border:2px solid #111;cursor:crosshair;touch-action:none}
+.t-goal{background:var(--yellow)}.t-goal .hdl{background:#fff}
+.t-actor{background:#111;color:#fff}.t-actor textarea::placeholder{color:#9a9a94}
+.t-impact{background:#fff6c2}
+.t-deliv{background:#fff;border-color:#111}
+/* magic estimation */
+.rsteps{display:flex;gap:6px;flex-wrap:wrap}
+.rstep{font-size:12px;font-weight:600;padding:6px 12px;border-radius:20px;background:var(--bg);color:var(--muted)}
+.rstep.on{background:var(--navy);color:var(--yellow)}.rstep.done{color:var(--navy)}
+.mcols{display:grid;grid-template-columns:repeat(var(--n),minmax(150px,1fr));gap:8px;overflow-x:auto;padding-bottom:4px}
+.mcol{background:var(--bg);border-radius:12px;padding:8px;min-height:300px;border:2px solid transparent;transition:background .15s}
+.mcol.over{border-color:var(--navy);background:var(--paleY)}
+.mcol h4{margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.mcol h4 .sz{background:var(--navy);color:var(--yellow);border-radius:8px;padding:3px 10px;font-size:16px}
+.mcol.np h4 .sz{background:#fff;color:var(--muted);border:1px solid var(--line);font-size:12px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 9px;margin-bottom:7px;font-size:13px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.mcard.dr{cursor:grab}
+.mcard.mine{border-left:4px solid var(--yellow)}
+.mcard.hot{box-shadow:0 0 0 2px #f1b3b3}
+.mcard .mt{font-weight:600;line-height:1.35}
+.mcard .mp{font-size:11px;color:var(--muted);margin-top:2px}
+.mcard .mf{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.mcard select{width:auto;padding:3px 5px;font-size:12px}
+.ini{background:var(--navy);color:#fff;border-radius:10px;padding:1px 7px;font-size:10px;font-weight:600}
+.chg{font-size:11px;font-weight:700;background:var(--yellow);border-radius:5px;padding:1px 6px}
+.op{font-size:11.5px;background:#f6f6f2;border-left:3px solid #c9c9c2;border-radius:5px;padding:3px 6px;margin-top:5px;width:100%}
+.op b{background:var(--navy);color:var(--yellow);border-radius:4px;padding:0 5px;margin-right:4px}
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:80px;background:var(--paleY);border:2px dashed #e9d64b;border-radius:12px;padding:8px;margin-bottom:14px}
+.tray .mcard{width:220px;margin:0}
+.load{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.load span{background:var(--bg);border-radius:8px;padding:5px 10px;font-size:12px}
+.szpick .btn{min-width:52px;justify-content:center}
+/* delphi */
+.dgrid{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.dgrid{grid-template-columns:1fr}}
+.ditem{padding:8px 10px;border-radius:10px;cursor:pointer;border:1px solid var(--line);margin-bottom:6px;background:#fff;font-size:13px}
+.ditem:hover{border-color:#bdbdb6}
+.ditem.on{border-color:var(--navy);box-shadow:inset 4px 0 0 var(--yellow)}
+.ditem .dm{font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.sizeb{background:var(--navy);color:var(--yellow);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700}
+.sizeb.big{font-size:18px;padding:4px 12px;border-radius:9px}
+.est{align-items:flex-end}.est>div{min-width:110px}.est input{max-width:120px}
+.kv{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;padding:2px 0}
+td.hl{background:#fde2e3;font-weight:700}
+td.wide{background:#fff3cd}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.prev{display:block;font-size:10.5px;color:var(--muted);font-weight:400}
+.warn{color:#9a6b00;font-size:12px;margin-top:6px}
+.ftab input{min-width:64px}
+.ftab td{padding:4px}
+/* summary */
+.tree{font-size:13px;line-height:1.7}
+.tree ul{margin:0;padding-left:20px}
+.tree .k{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-right:6px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#/"><span class="lg"><img src="https://www.leanagile.ninja/wp-content/uploads/2023/12/leanAgile.ninja-logo-1.png" alt="Lean Agile Ninja" onerror="this.parentNode.style.display='none';this.closest('.logo').querySelector('.lgt').style.display='inline'"></span><span class="lgt" style="font-weight:800;opacity:1">LEAN AGILE <b>NINJA</b></span><span>Scope Lab · decompose &amp; estimate</span></a>
+  <div id="hdr" class="row" style="margin-left:auto"></div>
+</header>
+<main id="app"><p class="muted">Loading…</p></main>
+<div class="modal" id="modal"><div class="card" id="modalBody"></div></div>
+<div id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIG
+   ===================================================================== */
+const CFG = window.FIREBASE_CONFIG || {};
+const FB_SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+const ROOT = 'scopelab';               // database root: scopelab/{CODE}
+const DEF = {
+  sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+  roles: ['Developer', 'Mobile engineer', 'QA', 'Architect', 'Security'],
+  threshold: 30
+};
+const MODS = { impact: 'Impact Mapping', magic: 'Magic Estimation', delphi: 'Wide-band Delphi' };
+const MOD_ORDER = ['impact', 'magic', 'delphi'];
+const LEVELS = ['goal', 'actor', 'impact', 'deliv'];
+const LV = {
+  goal:   { label: 'Goal',        lane: 'Why · Goal',          ph: 'What do we want to achieve, and how will we measure it?' },
+  actor:  { label: 'Actor',       lane: 'Who · Actors',        ph: 'Who can help or block the goal?' },
+  impact: { label: 'Impact',      lane: 'How · Actor goals',   ph: 'How should this actor’s behaviour change?' },
+  deliv:  { label: 'Deliverable', lane: 'What · Deliverables', ph: 'What can we deliver to cause that change?' }
+};
+const LANE_X = [40, 330, 620, 910];
+const NW = 210;
+const SIZE_W = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89];
+
+const DEFAULT_CASE = `**Case: SafeDrive Insurance — motor claims online**
+
+SafeDrive is a mid-size insurer with 400 000 motor policies. Customers report about 9 000 motor claims a month, and 80% of them still do it by phone. A call takes 25 minutes on average, the contact centre (60 agents) is overloaded, and in peak weeks customers wait 15 minutes to get through. After the call, a claims adjuster asks for photos and documents by email. A claim waits on average 11 days for complete documents, and customers call again to ask what is happening with their claim — about 4 calls per claim.
+
+Competitors let customers report a claim in an app in 5 minutes and follow its status online. SafeDrive's NPS for claims dropped from +21 to −4 in two years, and policy renewals after a claim are 9 points below the market.
+
+The board approved the initiative **"Digital motor claims"**: about 12 months of work for two teams. The solution must work on the web and in the existing mobile app, connect to the core claims system (15 years old, SOAP interface), partner garages and the towing provider, and meet GDPR and the regulator's security requirements for personal data and payments.
+
+**Your task:** agree what this initiative must achieve and how you will measure it, who can help or block it, how their behaviour needs to change, and what you could deliver to cause that change. Then estimate the deliverables.`;
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = (n = 8) => { const a = 'abcdefghijkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < n; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
+const newId = () => Date.now().toString(36) + uid(4);
+const codeGen = () => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s; };
+const num = v => { if (v === '' || v == null) return null; const n = Number(String(v).replace(',', '.')); return Number.isFinite(n) ? n : null; };
+const fmt = (n, d = 1) => n == null || !Number.isFinite(n) ? '–' : String(Math.round(n * 10 ** d) / 10 ** d);
+const pct = n => n == null || !Number.isFinite(n) ? '–' : Math.round(n * 100) + '%';
+const arr = v => Array.isArray(v) ? v.filter(x => x != null) : (v && typeof v === 'object' ? Object.values(v) : []);
+const avg = l => { l = l.filter(v => v != null); return l.length ? l.reduce((a, b) => a + b, 0) / l.length : null; };
+const sum = l => { l = l.filter(v => v != null); return l.length ? l.reduce((a, b) => a + b, 0) : null; };
+const initials = name => (name || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+const clone = v => v == null ? v : JSON.parse(JSON.stringify(v));
+const pert = r => r && r.o != null && r.m != null && r.p != null ? (r.o + 4 * r.m + r.p) / 6 : (r ? r.m ?? null : null);
+const timeStr = t => t ? new Date(t).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2200); }
+function openModal(html, kind) { App.modalKind = kind || 'x'; $('#modalBody').innerHTML = html; $('#modal').classList.add('on'); }
+function closeModal() { App.modalKind = null; $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+function copyText(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Copied'), () => prompt('Copy this:', t)); }
+function keepFocus(fn) {
+  const a = document.activeElement;
+  const id = a && a.id && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) ? a.id : null;
+  let val, s, e;
+  if (id) { val = a.value; try { s = a.selectionStart; e = a.selectionEnd; } catch (x) {} }
+  fn();
+  if (id) {
+    const b = document.getElementById(id);
+    if (b && b !== a) { if (b.tagName !== 'SELECT') b.value = val; b.focus(); try { if (s != null) b.setSelectionRange(s, e); } catch (x) {} }
+  }
+}
+
+/* =====================================================================
+   DATA LAYER: Firebase Realtime Database, or localStorage in demo mode
+   ===================================================================== */
+let DB = null, ONLINE = false, FB_ERR = false;
+function fbAdapter(db) {
+  return {
+    on(path, cb) { const r = db.ref(path), h = s => cb(s.val()); r.on('value', h); return () => r.off('value', h); },
+    get: path => db.ref(path).get().then(s => s.val()),
+    set: (path, v) => db.ref(path).set(v ?? null),
+    update: (path, obj) => db.ref(path).update(obj)
+  };
+}
+function localAdapter() {
+  const KEY = 'scopelab-db', ls = [];
+  const bc = 'BroadcastChannel' in window ? new BroadcastChannel('scopelab') : null;
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
+  const at = (tr, p) => p.split('/').reduce((o, k) => (o == null ? null : o[k] ?? null), tr);
+  const put = (tr, p, v) => { const ks = p.split('/'); let o = tr; ks.slice(0, -1).forEach(k => { if (typeof o[k] !== 'object' || o[k] === null) o[k] = {}; o = o[k]; }); if (v == null) delete o[ks.at(-1)]; else o[ks.at(-1)] = clone(v); };
+  const notify = () => { const tr = load(); ls.slice().forEach(l => l.cb(clone(at(tr, l.path)))); };
+  window.addEventListener('storage', e => { if (e.key === KEY) notify(); });
+  if (bc) bc.onmessage = notify;
+  const save = tr => { try { localStorage.setItem(KEY, JSON.stringify(tr)); } catch (e) {} notify(); bc && bc.postMessage(1); return Promise.resolve(); };
+  return {
+    on(path, cb) { const l = { path, cb }; ls.push(l); cb(clone(at(load(), path))); return () => { const i = ls.indexOf(l); if (i >= 0) ls.splice(i, 1); }; },
+    get: path => Promise.resolve(clone(at(load(), path))),
+    set(path, v) { const tr = load(); put(tr, path, v); return save(tr); },
+    update(path, obj) { const tr = load(); Object.entries(obj).forEach(([k, v]) => put(tr, path + '/' + k, v)); return save(tr); }
+  };
+}
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+async function initDB() {
+  if (CFG.apiKey && CFG.databaseURL) {
+    try {
+      await loadScript(FB_SDK + 'firebase-app-compat.js');
+      await loadScript(FB_SDK + 'firebase-database-compat.js');
+      firebase.initializeApp(CFG);
+      DB = fbAdapter(firebase.database()); ONLINE = true; return;
+    } catch (e) { console.error(e); FB_ERR = true; }
+  }
+  DB = localAdapter();
+}
+
+/* =====================================================================
+   APP STATE & SESSION HELPERS
+   ===================================================================== */
+const App = { code: null, gid: null, sess: null, unsub: null, beat: null, tab: null, lastStage: null, zoom: 1, board: null, drafts: {}, dview: null, lastCur: undefined, modalKind: null };
+const SP = (p = '') => `${ROOT}/${App.code}` + (p ? '/' + p : '');
+const GP = (p = '') => `${ROOT}/${App.code}/groups/${App.gid}` + (p ? '/' + p : '');
+const grp = () => App.sess && App.sess.groups ? App.sess.groups[App.gid] : null;
+const pidKey = () => `scopelab-pid-${App.code}-${App.gid}`;
+const me = () => sessionStorage.getItem(pidKey());
+// A tab that joined a group as a participant acts as that participant, even in the facilitator's browser.
+const isFac = () => !!(App.sess && App.sess.facKey && localStorage.getItem('scopelab-fac-' + App.code) === App.sess.facKey) && !(App.gid && me());
+const canMod = () => isFac() || (!!me() && grp() && grp().moderator === me());
+const sizesOf = () => { const s = arr(App.sess && App.sess.sizes); return s.length ? s : DEF.sizes; };
+const rolesOf = () => { const s = arr(App.sess && App.sess.roles); return s.length ? s : DEF.roles; };
+const modulesOf = () => { const m = arr(App.sess && App.sess.modules).filter(x => MODS[x]); return m.length ? MOD_ORDER.filter(x => m.includes(x)) : MOD_ORDER.slice(); };
+const thOf = () => (num(App.sess && App.sess.threshold) ?? DEF.threshold) / 100;
+const online = p => p && Date.now() - (p.seen || 0) < 75000;
+const nameOf = pid => pid === 'fac' ? 'Facilitator' : (grp() && grp().people && grp().people[pid] ? grp().people[pid].name : '—');
+const peopleOf = g => Object.entries((g && g.people) || {}).filter(([, p]) => p && p.name).sort((a, b) => (a[1].joined || 0) - (b[1].joined || 0));
+const joinUrl = code => location.origin + location.pathname + '#/s/' + code;
+const groupUrl = (code, gid) => location.origin + location.pathname + `#/g/${code}/${gid}`;
+function validNodes(g) { const out = {}; Object.entries((g && g.nodes) || {}).forEach(([id, n]) => { if (n && LEVELS.includes(n.type)) out[id] = n; }); return out; }
+function tree(nodes) {
+  const kids = {}, roots = [];
+  const byPos = (a, b) => (nodes[a].y || 0) - (nodes[b].y || 0) || (nodes[a].x || 0) - (nodes[b].x || 0);
+  Object.entries(nodes).forEach(([id, n]) => { const p = n.parent && nodes[n.parent] ? n.parent : null; if (p) (kids[p] = kids[p] || []).push(id); else roots.push(id); });
+  Object.values(kids).forEach(l => l.sort(byPos));
+  roots.sort((a, b) => LEVELS.indexOf(nodes[a].type) - LEVELS.indexOf(nodes[b].type) || byPos(a, b));
+  return { kids, roots };
+}
+function delivs(g) {
+  const nodes = validNodes(g), { kids, roots } = tree(nodes), out = [];
+  const walk = id => { if (nodes[id].type === 'deliv') out.push(id); (kids[id] || []).forEach(walk); };
+  roots.forEach(walk); return out;
+}
+function pathOf(id, nodes) {
+  const out = []; let n = nodes[id], guard = 0;
+  while (n && n.parent && nodes[n.parent] && guard++ < 6) { n = nodes[n.parent]; if (n.type !== 'goal') out.unshift(n.text || '…'); }
+  return out.join(' › ');
+}
+function magicSize(g, d) { const M = (g && g.magic) || {}; return (M.final && M.final[d] && M.final[d].size) || (M.est && M.est[d] && M.est[d].size) || null; }
+
+/* =====================================================================
+   ROUTER
+   ===================================================================== */
+function route() {
+  if (App.unsub) { App.unsub(); App.unsub = null; }
+  clearInterval(App.beat); App.board = null; App.sess = null; App.gid = null; closeModal();
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  if (p[0] === 'f' && p[1]) return openFac(p[1].toUpperCase(), p[2]);
+  if (p[0] === 's' && p[1]) return openJoin(p[1].toUpperCase());
+  if (p[0] === 'g' && p[1] && p[2]) return openGroup(p[1].toUpperCase(), p[2]);
+  renderHome();
+}
+window.addEventListener('hashchange', route);
+function setHeader(html) { $('#hdr').innerHTML = html || ''; }
+function banner() {
+  if (ONLINE) return '';
+  return `<div class="banner">${FB_ERR ? '⚠️ Could not connect to Firebase — check firebase-config.js. ' : ''}<b>Demo mode:</b> data is stored only in this browser. Fill in <code>firebase-config.js</code> so groups can join from their own devices. To rehearse, open group links in other tabs — each tab is a different participant.</div>`;
+}
+const notFound = code => `<div class="card narrow"><h2>Session not found</h2><p class="muted">No session with code <b>${esc(code)}</b>. Check the code or the link.</p><a class="btn" href="#/">Home</a></div>`;
+
+/* =====================================================================
+   HOME
+   ===================================================================== */
+function mySessions() { try { return JSON.parse(localStorage.getItem('scopelab-mysessions') || '[]'); } catch (e) { return []; } }
+function renderHome() {
+  setHeader('');
+  const mine = mySessions();
+  $('#app').innerHTML = `${banner()}
+  <div class="hero">
+    <div class="card"><h2>Join your group</h2><p class="muted">Open the link from your facilitator, or type the session code.</p>
+      <div class="row"><input id="jc" maxlength="5" placeholder="ABCDE" style="max-width:170px;text-transform:uppercase;font-size:20px;letter-spacing:.15em;font-weight:600"><button class="btn y" data-act="gojoin">Join</button></div></div>
+    <div class="card"><h2>Facilitate</h2><p class="muted">Create a session with a case and groups. Each group gets its own link and works on one shared board.</p>
+      <label class="f">Workshop title</label><input id="ct" value="Initiative decomposition &amp; estimation">
+      <label class="f">Format</label><select id="cm">
+        <option value="impact,magic,delphi">Full flow: Impact Mapping → Magic Estimation → Wide-band Delphi</option>
+        <option value="impact">Impact Mapping only</option>
+        <option value="magic">Magic Estimation only</option>
+        <option value="delphi">Wide-band Delphi only</option>
+        <option value="magic,delphi">Magic Estimation → Wide-band Delphi</option>
+        <option value="impact,magic">Impact Mapping → Magic Estimation</option></select>
+      <label class="f">Number of groups</label><input id="cg" type="number" min="1" max="12" value="3" style="max-width:120px">
+      <div style="margin-top:14px"><button class="btn" data-act="create">Create new session</button></div>
+      ${mine.length ? `<h3 style="margin-top:18px">Your sessions</h3>` + mine.slice(0, 8).map(s => `<div class="row between small" style="padding:4px 0;border-bottom:1px solid var(--line)"><span><b class="mono">${esc(s.code)}</b> · ${esc(s.title)} <span class="muted">${timeStr(s.at)}</span></span><a href="#/f/${esc(s.code)}/${esc(s.key)}">Open dashboard</a></div>`).join('') : ''}
+    </div>
+  </div>
+  <div class="card"><h2>How it works</h2><div class="steps3">
+    <div class="step3"><b><span class="n">1</span>Impact Mapping</b><span class="small muted">From the case, each group agrees the goal, the actors, the impact each actor needs to make, and the deliverables that support it — together on one live board.</span></div>
+    <div class="step3"><b><span class="n">2</span>Magic Estimation</b><span class="small muted">Deliverables are dealt randomly. Everyone sizes their cards in silence; the moderator reveals the board. Round 2: hidden "I see it as…" opinions. Round 3: agree final sizes and who takes each item.</span></div>
+    <div class="step3"><b><span class="n">3</span>Wide-band Delphi</b><span class="small muted">One deliverable at a time, each role gives optimistic / most likely / pessimistic man-days. Differences above the threshold are highlighted; the facilitator edits and saves the final table.</span></div>
+  </div></div>`;
+  const jc = $('#jc'); jc.addEventListener('keydown', e => { if (e.key === 'Enter') ACT.gojoin(); });
+}
+async function createSession() {
+  const code = codeGen(), key = uid(12);
+  const n = Math.max(1, Math.min(12, parseInt($('#cg').value, 10) || 3));
+  const modules = $('#cm').value.split(',');
+  const title = $('#ct').value.trim() || 'Scope Lab workshop';
+  const groups = {};
+  for (let i = 1; i <= n; i++) groups['g' + i] = { name: 'Group ' + i, stage: modules[0] };
+  await DB.set(`${ROOT}/${code}`, { title, createdAt: Date.now(), facKey: key, caseText: DEFAULT_CASE, modules, sizes: DEF.sizes, roles: DEF.roles, threshold: DEF.threshold, groups });
+  localStorage.setItem('scopelab-fac-' + code, key);
+  localStorage.setItem('scopelab-mysessions', JSON.stringify([{ code, key, title, at: Date.now() }, ...mySessions()].slice(0, 20)));
+  location.hash = `#/f/${code}/${key}`;
+}
+
+/* =====================================================================
+   FACILITATOR DASHBOARD
+   ===================================================================== */
+function openFac(code, key) {
+  App.code = code;
+  if (key) localStorage.setItem('scopelab-fac-' + code, key);
+  App.unsub = DB.on(`${ROOT}/${code}`, s => { App.sess = s; renderFac(); });
+}
+function groupStats(g) {
+  const nodes = validNodes(g), ds = delivs(g), D = g.delphi || {}, M = g.magic || {};
+  const saved = ds.filter(d => D.final && D.final[d]);
+  const total = sum(saved.map(d => sum(arr(D.final[d].rows).map(r => pert({ o: num(r.o), m: num(r.m), p: num(r.p) })))));
+  return { notes: Object.keys(nodes).length, delivs: ds.length, magic: M.round || 1, sized: ds.filter(d => magicSize(g, d)).length, saved: saved.length, total };
+}
+function renderFac() {
+  const s = App.sess;
+  if (!s) { $('#app').innerHTML = notFound(App.code); return; }
+  if (!isFac()) { $('#app').innerHTML = `<div class="card narrow"><h2>Facilitator link needed</h2><p class="muted">This dashboard opens from the facilitator link of session ${esc(App.code)}.</p><a class="btn" href="#/s/${esc(App.code)}">Join as participant</a></div>`; return; }
+  setHeader(`<span class="badge">${esc(App.code)}</span><a class="btn sm ghost" href="#/">Home</a>`);
+  if (!$('#facRoot')) {
+    $('#app').innerHTML = `${banner()}<div id="facRoot">
+      <div class="card"><div class="row between"><div><div class="muted small">Facilitator dashboard</div><h2 id="ftitle" style="margin-top:4px"></h2></div>
+        <div><div class="small muted">Participants join with the code or link</div><div class="row"><span class="code-big">${esc(App.code)}</span><input readonly id="joinUrl" value="${esc(joinUrl(App.code))}" style="width:320px"><button class="btn sm ghost" data-act="copy" data-text="${esc(joinUrl(App.code))}">Copy link</button></div></div></div></div>
+      <div class="card"><div class="row between"><h2>Groups</h2><div class="row"><span class="small muted">Move all groups to</span><select id="allStage" data-chg="allstage" style="width:auto"></select><button class="btn sm" data-act="addg">+ Add group</button></div></div><div id="glist" style="overflow-x:auto"></div></div>
+      <div class="card" id="setCard"></div>
+    </div>`;
+    renderSettings();
+  }
+  $('#ftitle').textContent = s.title || '';
+  const mods = modulesOf();
+  $('#allStage').innerHTML = `<option value="">— choose —</option>` + mods.map(m => `<option value="${m}">${MODS[m]}</option>`).join('');
+  keepFocus(() => { $('#glist').innerHTML = groupsTable(); });
+}
+function groupsTable() {
+  const s = App.sess, mods = modulesOf();
+  const gs = Object.entries(s.groups || {}).filter(([, g]) => g);
+  if (!gs.length) return '<p class="muted">No groups yet.</p>';
+  return `<table><tr><th>Group</th><th>People</th><th>Stage</th><th>Moderator</th><th>Progress</th><th>Delphi total</th><th></th></tr>` + gs.map(([gid, g]) => {
+    const ppl = peopleOf(g), st = groupStats(g);
+    return `<tr><td style="min-width:150px"><input id="gn-${gid}" data-chg="gname" data-gid="${gid}" value="${esc(g.name)}"></td>
+      <td class="small">${ppl.length ? ppl.map(([, p]) => `<span class="pchip ${online(p) ? 'on' : ''}" title="${esc(p.role || '')}">${esc(p.name)}</span>`).join(' ') : '<span class="muted">nobody yet</span>'}</td>
+      <td><select data-chg="gstage" data-gid="${gid}" style="width:auto">${mods.map(m => `<option value="${m}" ${g.stage === m ? 'selected' : ''}>${MODS[m]}</option>`).join('')}</select></td>
+      <td><select data-chg="gmod" data-gid="${gid}" style="width:auto"><option value="">—</option>${ppl.map(([pid, p]) => `<option value="${pid}" ${g.moderator === pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></td>
+      <td class="small muted">${st.notes} notes · ${st.delivs} deliverables<br>Magic: round ${st.magic}, ${st.sized} sized · Delphi: ${st.saved}/${st.delivs} saved</td>
+      <td class="num"><b>${st.total != null ? fmt(st.total) + ' MD' : '–'}</b></td>
+      <td style="white-space:nowrap"><button class="btn sm ghost" data-act="copy" data-text="${esc(groupUrl(App.code, gid))}">Copy link</button> <a class="btn sm" href="#/g/${esc(App.code)}/${gid}" target="_blank" rel="noopener">Open</a> <button class="btn sm ghost" data-act="delg" data-gid="${gid}" title="Delete group">×</button></td></tr>`;
+  }).join('') + '</table>';
+}
+function renderSettings() {
+  const s = App.sess, mods = modulesOf();
+  $('#setCard').innerHTML = `<h2>Case &amp; settings</h2>
+    <div class="grid2"><div>
+      <label class="f">Workshop title</label><input id="st" value="${esc(s.title)}">
+      <label class="f">Case for the groups (**bold** works)</label><textarea id="sc" rows="16">${esc(s.caseText || '')}</textarea>
+    </div><div>
+      <label class="f">Modules, in this order</label>
+      ${MOD_ORDER.map(m => `<label class="row small" style="margin:4px 0"><input type="checkbox" id="sm-${m}" ${mods.includes(m) ? 'checked' : ''}> ${MODS[m]}</label>`).join('')}
+      <label class="f">Magic Estimation sizes (comma-separated, smallest first)</label><input id="ss" value="${esc(sizesOf().join(', '))}">
+      <label class="f">Delphi roles (comma-separated; participants can also type their own)</label><input id="sr" value="${esc(rolesOf().join(', '))}">
+      <label class="f">Delphi: highlight differences above (%)</label><input id="sth" type="number" min="1" max="500" value="${esc(s.threshold ?? DEF.threshold)}" style="max-width:120px">
+      <div style="margin-top:16px"><button class="btn y" data-act="savesettings">Save settings</button></div>
+    </div></div>`;
+}
+
+/* =====================================================================
+   JOIN
+   ===================================================================== */
+function openJoin(code) {
+  App.code = code;
+  App.unsub = DB.on(`${ROOT}/${code}`, s => { App.sess = s; if (!s) { $('#app').innerHTML = notFound(code); return; } if (!$('#joinRoot')) renderJoin(null); else paintJoinGroups(); });
+}
+function renderJoin(preG) {
+  const s = App.sess, roles = rolesOf();
+  setHeader(`<span class="badge">${esc(App.code)}</span>`);
+  $('#app').innerHTML = `${banner()}<div class="card narrow" id="joinRoot"><div class="muted small">Session ${esc(App.code)}</div><h2>${esc(s.title)}</h2>
+    <label class="f">Your name</label><input id="jn" value="${esc(localStorage.getItem('scopelab-name') || '')}" maxlength="40">
+    <label class="f">Your role (used in Wide-band Delphi)</label><select id="jr" data-chg="jrole">${roles.map(r => `<option ${localStorage.getItem('scopelab-role') === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}<option value="__other">Other…</option></select>
+    <input id="jro" placeholder="Type your role" style="display:none;margin-top:6px" maxlength="40">
+    <label class="f">Your group</label><div id="jgs" data-pre="${esc(preG || '')}"></div>
+    <div style="margin-top:14px"><button class="btn y" data-act="dojoin">Join</button></div></div>`;
+  paintJoinGroups();
+}
+function paintJoinGroups() {
+  const box = $('#jgs'); if (!box) return;
+  const sel = (document.querySelector('input[name=jg]:checked') || {}).value || box.dataset.pre;
+  const gs = Object.entries(App.sess.groups || {}).filter(([, g]) => g);
+  box.innerHTML = gs.map(([id, g]) => `<label class="row" style="padding:6px 0;border-bottom:1px solid var(--line)"><input type="radio" name="jg" value="${id}" ${id === sel || gs.length === 1 ? 'checked' : ''}> <b>${esc(g.name)}</b> <span class="small muted">${peopleOf(g).map(([, p]) => esc(p.name)).join(', ') || 'nobody yet'}</span></label>`).join('');
+}
+async function doJoin() {
+  const name = $('#jn').value.trim();
+  let role = $('#jr').value; if (role === '__other') role = $('#jro').value.trim();
+  const gid = (document.querySelector('input[name=jg]:checked') || {}).value;
+  if (!name) { toast('Type your name'); $('#jn').focus(); return; }
+  if (!role) { toast('Type your role'); return; }
+  if (!gid) { toast('Pick your group'); return; }
+  App.gid = gid;
+  const g = grp(), ppl = (g && g.people) || {};
+  let pid = Object.keys(ppl).find(k => ppl[k] && (ppl[k].name || '').trim().toLowerCase() === name.toLowerCase()) || uid(8);
+  sessionStorage.setItem(pidKey(), pid);
+  localStorage.setItem('scopelab-name', name); localStorage.setItem('scopelab-role', role);
+  const upd = { [`people/${pid}`]: { name, role, seen: Date.now(), joined: (ppl[pid] && ppl[pid].joined) || Date.now() } };
+  if (!g.moderator || !ppl[g.moderator]) upd.moderator = pid;
+  await DB.update(GP(), upd);
+  const target = `#/g/${App.code}/${gid}`;
+  if (location.hash === target) route(); else location.hash = target;
+}
+
+/* =====================================================================
+   GROUP VIEW
+   ===================================================================== */
+function openGroup(code, gid) {
+  App.code = code; App.gid = gid; App.tab = null; App.lastStage = null; App.dview = null; App.lastCur = undefined; App.forceJoin = false;
+  App.unsub = DB.on(`${ROOT}/${code}`, s => {
+    App.sess = s;
+    if (!s || !grp()) { $('#app').innerHTML = notFound(code); return; }
+    if (!me() && (!isFac() || App.forceJoin)) { if (!$('#joinRoot')) renderJoin(gid); else paintJoinGroups(); return; }
+    renderGroup();
+  });
+  const beat = () => { const pid = me(), g = grp(); if (pid && g && g.people && g.people[pid]) DB.set(GP(`people/${pid}/seen`), Date.now()); };
+  beat(); App.beat = setInterval(beat, 30000);
+}
+function renderGroup() {
+  const s = App.sess, g = grp(), pid = me(), mods = modulesOf(), mod = canMod();
+  const k = App.code + '/' + App.gid;
+  if (!$('#gRoot') || $('#gRoot').dataset.k !== k) {
+    App.board = null;
+    $('#app').innerHTML = `${banner()}<div id="gRoot" data-k="${esc(k)}">
+      <div class="card gtop"><div class="row between"><div><div class="muted small">${esc(s.title)} · session ${esc(App.code)}</div><h2 id="gname"></h2></div><div id="gpeople" class="row"></div></div>
+        <details class="case" id="caseBox"><summary>Case</summary><div class="casetxt" id="caseText"></div></details>
+        <div class="row between" style="margin-top:12px"><div class="tabs" id="tabs"></div><div id="gctl" class="row ctl"></div></div></div>
+      <div id="content"></div></div>`;
+    if (!sessionStorage.getItem('scopelab-caseseen-' + k)) { $('#caseBox').open = true; sessionStorage.setItem('scopelab-caseseen-' + k, '1'); }
+  }
+  setHeader(`<span class="badge">${esc(App.code)}</span>${isFac() ? '<span class="tag c">facilitator</span>' : ''}`);
+  $('#gname').textContent = g.name || '';
+  $('#caseText').innerHTML = md(s.caseText || '');
+  $('#gpeople').innerHTML = peopleOf(g).map(([id, p]) => `<span class="pchip ${online(p) ? 'on' : ''} ${id === pid ? 'me' : ''}">${g.moderator === id ? '★ ' : ''}${esc(p.name)} <small>${esc(p.role || '')}</small></span>`).join('');
+  const stage = mods.includes(g.stage) ? g.stage : mods[0];
+  const tabs = [...mods, 'summary'];
+  if (stage !== App.lastStage) { App.lastStage = stage; App.tab = stage; }
+  if (!tabs.includes(App.tab)) App.tab = stage;
+  $('#tabs').innerHTML = tabs.map(t => `<button class="${App.tab === t ? 'on' : ''}" data-act="tab" data-tab="${t}">${t === 'summary' ? 'Summary' : MODS[t]}${t === stage ? '<span class="now" title="The group is here"></span>' : ''}</button>`).join('');
+  const ppl = peopleOf(g);
+  keepFocus(() => {
+    $('#gctl').innerHTML = mod
+      ? `${mods.length > 1 ? `<span class="small muted">Group stage</span><select id="gstage" data-chg="stage">${mods.map(m => `<option value="${m}" ${stage === m ? 'selected' : ''}>${MODS[m]}</option>`).join('')}</select>` : ''}
+         <span class="small muted">Moderator</span><select id="gmodsel" data-chg="mod"><option value="">—</option>${ppl.map(([id, p]) => `<option value="${id}" ${g.moderator === id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>${!pid ? '<button class="btn sm ghost" data-act="asparticipant" title="Join this group as a participant in this tab">Join as participant</button>' : ''}`
+      : `<span class="small muted">Moderator: <b>${esc(nameOf(g.moderator))}</b></span>${!g.moderator || !online(g.people && g.people[g.moderator]) ? ' <button class="btn sm ghost" data-act="claimmod">Become moderator</button>' : ''}`;
+  });
+  renderTab();
+  if (App.modalKind === 'items') paintItems();
+}
+function renderTab() {
+  const c = $('#content'); if (!c) return;
+  if (c.dataset.tab !== App.tab) { c.innerHTML = ''; c.dataset.tab = App.tab; App.board = null; }
+  ({ impact: renderImpact, magic: renderMagic, delphi: renderDelphi, summary: renderSummary })[App.tab]();
+}
+
+/* =====================================================================
+   1. IMPACT MAPPING BOARD
+   ===================================================================== */
+function renderImpact() {
+  const c = $('#content');
+  if (!App.board) {
+    c.innerHTML = `<div class="card toolbar"><div class="row between">
+        <div class="row"><span class="small muted">Add</span>${LEVELS.map(t => `<button class="btn sm ghost" data-act="addnode" data-type="${t}"><i class="sw t-${t}"></i>${LV[t].label}</button>`).join('')}</div>
+        <div class="row"><button class="btn sm ghost" data-act="zoom" data-z="-1" title="Zoom out">−</button><span id="zv" class="small mono" style="min-width:40px;text-align:center"></span><button class="btn sm ghost" data-act="zoom" data-z="1" title="Zoom in">+</button><button class="btn sm ghost" data-act="tidy">Tidy layout</button></div></div>
+        <div class="small muted" style="margin-top:6px"><b>+</b> on a note adds the next level · drag the dot on a note's edge onto another note to link them · click a line to remove the link · drag empty space to move around. Everything saves automatically.</div></div>
+      <div id="bwrap"><div id="bsizer"><div id="board"><svg id="links"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs></svg>${LEVELS.map((t, i) => `<div class="lane" style="left:${LANE_X[i] - 15}px">${LV[t].lane}</div>`).join('')}</div></div></div>`;
+    App.board = { els: {}, drag: null, w: 1200, h: 800 };
+    wirePan();
+  }
+  syncBoard();
+}
+function wirePan() {
+  const wrap = $('#bwrap'), board = $('#board');
+  board.addEventListener('pointerdown', e => {
+    if (e.target !== board && !e.target.classList.contains('lane') && e.target.id !== 'links') return;
+    const sx = e.clientX, sy = e.clientY, sl = wrap.scrollLeft, st = wrap.scrollTop;
+    board.classList.add('panning');
+    const mv = ev => { wrap.scrollLeft = sl - (ev.clientX - sx); wrap.scrollTop = st - (ev.clientY - sy); };
+    const up = () => { board.classList.remove('panning'); window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+  });
+}
+function syncBoard() {
+  const B = App.board, board = $('#board'); if (!B || !board) return;
+  const nodes = validNodes(grp());
+  Object.entries(nodes).forEach(([id, n]) => {
+    let el = B.els[id];
+    if (!el || el.dataset.type !== n.type) { if (el) el.remove(); el = makeNote(id, n); board.appendChild(el); B.els[id] = el; }
+    if (!(B.drag && B.drag.id === id)) { el.style.left = (n.x || 0) + 'px'; el.style.top = (n.y || 0) + 'px'; }
+    const ta = el.querySelector('textarea');
+    if (document.activeElement !== ta && ta.value !== (n.text || '')) ta.value = n.text || '';
+    autosize(ta);
+    const nb = el.querySelector('.nb'); nb.textContent = initials(nameOf(n.by)); nb.title = 'Added by ' + nameOf(n.by);
+    if (App.focusNew === id) { App.focusNew = null; el.classList.add('fresh'); setTimeout(() => ta.focus(), 30); }
+  });
+  Object.keys(B.els).forEach(id => { if (!nodes[id]) { B.els[id].remove(); delete B.els[id]; } });
+  let mx = 1180, my = 700;
+  Object.values(nodes).forEach(n => { mx = Math.max(mx, (n.x || 0) + NW + 300); my = Math.max(my, (n.y || 0) + 400); });
+  B.w = mx; B.h = my;
+  applyZoom();
+  drawLinks();
+}
+function applyZoom() {
+  const B = App.board, board = $('#board'); if (!B || !board) return;
+  board.style.width = B.w + 'px'; board.style.height = B.h + 'px'; board.style.transform = `scale(${App.zoom})`;
+  $('#bsizer').style.width = B.w * App.zoom + 'px'; $('#bsizer').style.height = B.h * App.zoom + 'px';
+  const svg = $('#links'); svg.setAttribute('width', B.w); svg.setAttribute('height', B.h);
+  $('#zv').textContent = Math.round(App.zoom * 100) + '%';
+}
+function autosize(ta) { ta.style.height = 'auto'; ta.style.height = Math.max(36, ta.scrollHeight) + 'px'; }
+function makeNote(id, n) {
+  const el = document.createElement('div');
+  el.className = 'note t-' + n.type; el.dataset.id = id; el.dataset.type = n.type;
+  const next = LEVELS[LEVELS.indexOf(n.type) + 1];
+  el.innerHTML = `<div class="nh"><span class="nt">${LV[n.type].label}</span><span class="nb"></span>${next ? `<button class="nbtn" data-act="addchild" title="Add ${LV[next].label.toLowerCase()}">+</button>` : ''}<button class="nbtn" data-act="delnode" title="Delete">×</button></div><textarea rows="2" placeholder="${esc(LV[n.type].ph)}"></textarea>${next ? '<div class="hdl" title="Drag onto a note to link it"></div>' : ''}`;
+  const ta = el.querySelector('textarea');
+  const save = () => { const cur = validNodes(grp())[id]; if (cur && (cur.text || '') !== ta.value) DB.set(GP(`nodes/${id}/text`), ta.value); };
+  ta.addEventListener('input', () => { autosize(ta); drawLinks(); clearTimeout(ta._t); ta._t = setTimeout(save, 400); });
+  ta.addEventListener('blur', () => { clearTimeout(ta._t); save(); });
+  el.querySelector('.nh').addEventListener('pointerdown', e => startMove(e, id, el));
+  const h = el.querySelector('.hdl'); if (h) h.addEventListener('pointerdown', e => startLink(e, id, el));
+  return el;
+}
+function startMove(e, id, el) {
+  if (e.target.closest('button')) return;
+  e.preventDefault();
+  const B = App.board, z = App.zoom, sx = e.clientX, sy = e.clientY;
+  const ox = parseFloat(el.style.left) || 0, oy = parseFloat(el.style.top) || 0;
+  B.drag = { id }; el.classList.add('dragging');
+  const mv = ev => { el.style.left = Math.max(0, ox + (ev.clientX - sx) / z) + 'px'; el.style.top = Math.max(0, oy + (ev.clientY - sy) / z) + 'px'; drawLinks(); };
+  const up = () => {
+    window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+    el.classList.remove('dragging'); B.drag = null;
+    const x = Math.round(parseFloat(el.style.left)), y = Math.round(parseFloat(el.style.top));
+    if ((x !== ox || y !== oy) && validNodes(grp())[id]) DB.update(GP(`nodes/${id}`), { x, y });
+  };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+}
+const curve = (x1, y1, x2, y2) => { const dx = Math.max(40, Math.abs(x2 - x1) / 2); return `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`; };
+function anchorOf(el, side) { const x = parseFloat(el.style.left) || 0, y = parseFloat(el.style.top) || 0; return { x: side === 'r' ? x + el.offsetWidth : x, y: y + el.offsetHeight / 2 }; }
+function startLink(e, id, el) {
+  e.preventDefault(); e.stopPropagation();
+  const svg = $('#links'), tmp = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  tmp.setAttribute('class', 'tmp'); svg.appendChild(tmp);
+  const from = anchorOf(el, 'r');
+  const mv = ev => { const r = $('#board').getBoundingClientRect(); tmp.setAttribute('d', curve(from.x, from.y, (ev.clientX - r.left) / App.zoom, (ev.clientY - r.top) / App.zoom)); };
+  const up = ev => {
+    window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); tmp.remove();
+    const t = document.elementFromPoint(ev.clientX, ev.clientY); const target = t && t.closest('.note');
+    if (target && target !== el) linkNodes(id, target.dataset.id);
+  };
+  window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+}
+function linkNodes(parentId, childId) {
+  const nodes = validNodes(grp()), p = nodes[parentId], c = nodes[childId];
+  if (!p || !c) return;
+  const want = LEVELS[LEVELS.indexOf(p.type) + 1];
+  if (c.type !== want) { toast(`${LV[p.type].label} links to ${LV[want].label.toLowerCase()} notes (next column).`); return; }
+  DB.set(GP(`nodes/${childId}/parent`), parentId);
+}
+function drawLinks() {
+  const B = App.board, svg = $('#links'); if (!B || !svg) return;
+  const nodes = validNodes(grp());
+  svg.querySelectorAll('path.ln').forEach(p => p.remove());
+  let h = '';
+  Object.entries(nodes).forEach(([id, n]) => {
+    if (!n.parent || !B.els[n.parent] || !B.els[id]) return;
+    const a = anchorOf(B.els[n.parent], 'r'), b = anchorOf(B.els[id], 'l');
+    h += `<path class="ln" data-act="unlink" data-child="${id}" marker-end="url(#arr)" d="${curve(a.x, a.y, b.x - 2, b.y)}"><title>Click to remove this link</title></path>`;
+  });
+  svg.insertAdjacentHTML('beforeend', h);
+}
+function addNode(type, parentId) {
+  const nodes = validNodes(grp()), wrap = $('#bwrap');
+  let x = LANE_X[LEVELS.indexOf(type)], y;
+  if (parentId && nodes[parentId]) {
+    const sibs = Object.values(nodes).filter(n => n.parent === parentId);
+    x = Math.max(x, (nodes[parentId].x || 0) + 290);
+    y = sibs.length ? Math.max(...sibs.map(n => n.y || 0)) + 110 : nodes[parentId].y || 60;
+  } else {
+    const same = Object.values(nodes).filter(n => n.type === type && Math.abs((n.x || 0) - x) < 200);
+    y = same.length ? Math.max(...same.map(n => n.y || 0)) + 110 : Math.max(50, wrap ? Math.round(wrap.scrollTop / App.zoom) + 50 : 50);
+  }
+  const id = newId();
+  App.focusNew = id;
+  DB.set(GP(`nodes/${id}`), { type, text: '', parent: parentId || null, x, y, by: me() || 'fac', at: Date.now() });
+  return id;
+}
+function tidy() {
+  const nodes = validNodes(grp()), { kids, roots } = tree(nodes), B = App.board, upd = {};
+  let cursor = 50;
+  const place = id => {
+    const ch = kids[id] || [], x = LANE_X[LEVELS.indexOf(nodes[id].type)];
+    let y;
+    if (!ch.length) { y = cursor; cursor += ((B && B.els[id] && B.els[id].offsetHeight) || 80) + 18; }
+    else { const ys = ch.map(place); y = Math.round((ys[0] + ys[ys.length - 1]) / 2); }
+    upd[`${id}/x`] = x; upd[`${id}/y`] = y; return y;
+  };
+  roots.forEach(r => { place(r); cursor += 20; });
+  if (Object.keys(upd).length) DB.update(GP('nodes'), upd);
+}
+
+/* =====================================================================
+   DELIVERABLES LIST (for Magic / Delphi without an impact map)
+   ===================================================================== */
+function openItems() { openModal('', 'items'); paintItems(); }
+function paintItems() {
+  const g = grp(), nodes = validNodes(g), ds = delivs(g);
+  keepFocus(() => {
+    $('#modalBody').innerHTML = `<div class="row between"><h3>Deliverables (${ds.length})</h3><button class="btn sm ghost" data-act="mclose">Close</button></div>
+      <p class="small muted">Deliverables come from the impact map. Add items here when you estimate without one, or when you find a missing piece.</p>
+      <div class="row" style="flex-wrap:nowrap"><input id="newItem" placeholder="New deliverable" maxlength="200"><button class="btn" data-act="additem">Add</button></div>
+      <div style="margin-top:10px;max-height:55vh;overflow:auto">${ds.map(d => `<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:nowrap"><span class="small"><b>${esc(nodes[d].text || '(empty)')}</b><br><span class="muted">${esc(pathOf(d, nodes))}</span></span><button class="btn sm ghost" data-act="delitem" data-d="${d}" title="Delete">×</button></div>`).join('') || '<p class="muted small">No deliverables yet.</p>'}</div>`;
+  });
+  const ni = $('#newItem'); if (ni && !ni._w) { ni._w = 1; ni.addEventListener('keydown', e => { if (e.key === 'Enter') ACT.additem(); }); }
+}
+
+/* =====================================================================
+   2. MAGIC ESTIMATION
+   ===================================================================== */
+const MROUNDS = [
+  ['Silent sorting', 'Each person gets a random share of the deliverables. In silence, drag each of your cards into a size column (or pick a size on the card). Estimates stay hidden until the moderator shows them.'],
+  ['Challenge', 'Look at the revealed board. Where you see a card differently, add your opinion: "I see it as …, because …". Opinions stay hidden until the moderator shows them.'],
+  ['Agree & distribute', 'Talk through the cards with opinions, then agree the final size of every deliverable (drag cards between columns) and who takes each one.']
+];
+function renderMagic() {
+  const c = $('#content'), g = grp(), M = g.magic || {}, r = M.round || 1, sizes = sizesOf(), items = delivs(g), nodes = validNodes(g);
+  const pid = me(), mod = canMod(), fac = isFac() && !pid, locked = !!M.locked;
+  const est = M.est || {}, own = M.owner || {}, dis = M.dis || {}, fin = M.final || {}, vis = M.vis || {};
+  const visible = !!vis[r] || fac, ppl = peopleOf(g);
+  const finalSize = d => (fin[d] && fin[d].size) || (est[d] && est[d].size) || '';
+  const sizeSel = (d, val, chg) => `<select data-chg="${chg}" data-d="${d}" ${locked ? 'disabled' : ''}><option value="">size…</option>${sizes.map(s => `<option ${val === s ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select>`;
+  const opinions = d => {
+    const ops = Object.entries(dis[d] || {}).filter(([, o]) => o && o.size);
+    if (!ops.length) return '';
+    if (r === 3 || vis[2] || fac) return ops.map(([p, o]) => `<div class="op"><b>${esc(o.size)}</b>${esc(nameOf(p))}${o.note ? ': ' + esc(o.note) : ''}</div>`).join('');
+    const mine = ops.find(([p]) => p === pid), others = ops.length - (mine ? 1 : 0);
+    return (mine ? `<div class="op"><b>${esc(mine[1].size)}</b>you${mine[1].note ? ': ' + esc(mine[1].note) : ''}</div>` : '') + (others ? `<div class="op muted">🔒 ${others} hidden opinion${others > 1 ? 's' : ''}</div>` : '');
+  };
+  const card = (d, o = {}) => {
+    const n = nodes[d], ow = own[d], mine = pid && ow === pid, path = pathOf(d, nodes);
+    const hot = r >= 2 && Object.values(dis[d] || {}).some(x => x && x.size);
+    return `<div class="mcard ${mine ? 'mine' : ''} ${o.drag ? 'dr' : ''} ${hot && (r === 3 || vis[2]) ? 'hot' : ''}" draggable="${o.drag ? 'true' : 'false'}" data-d="${d}">
+      <div class="mt">${esc(n.text || '(empty)')}</div>${path ? `<div class="mp">${esc(path)}</div>` : ''}
+      <div class="mf">${ow ? `<span class="ini" title="Dealt to ${esc(nameOf(ow))}">${esc(initials(nameOf(ow)))}</span>` : ''}${o.extra || ''}</div>${o.below || ''}</div>`;
+  };
+  const col = (size, label, ds, cardOpts, extraCls = '') => `<div class="mcol ${extraCls}" data-size="${esc(size)}"><h4><span class="sz">${esc(label)}</span><span>${ds.length}</span></h4>${ds.map(d => card(d, cardOpts(d))).join('')}</div>`;
+
+  // header & controls
+  let ctl = '';
+  if (mod) {
+    const visBtn = r < 3 ? `<button class="btn sm ghost" data-act="mvis">${vis[r] ? '🙈 Hide' : '👁 Show'} ${r === 1 ? 'estimates' : 'opinions'}</button>` : '';
+    ctl = (r === 1 ? `<button class="btn sm ghost" data-act="items">Deliverables (${items.length})</button><button class="btn sm y" data-act="deal">🎲 Deal cards</button>` : `<button class="btn sm ghost" data-act="mround" data-r="${r - 1}">◀ Round ${r - 1}</button>`)
+      + visBtn
+      + (r < 3 ? `<button class="btn sm" data-act="mround" data-r="${r + 1}">Round ${r + 1} ▶</button>` : `<button class="btn sm ghost" data-act="msuggest" ${locked ? 'disabled' : ''}>Suggest distribution</button><button class="btn sm ${locked ? 'ghost' : 'y'}" data-act="mlock">${locked ? '🔓 Unlock' : '🔒 Finish'}</button>`);
+  }
+  const placed = items.filter(d => est[d] && est[d].size).length;
+  const dealt = items.filter(d => own[d]).length;
+  let status = '';
+  if (r === 1) {
+    const hiddenN = items.filter(d => est[d] && est[d].size && own[d] !== pid && est[d].by !== pid).length;
+    status = `<b>${placed}</b> of ${items.length} cards placed · ${dealt ? `${dealt} cards dealt` : 'cards not dealt yet'}${!visible ? ` · 🙈 estimates hidden — you see only your own cards${hiddenN ? ` (${hiddenN} placed by others)` : ''}` : ' · 👁 estimates visible'}`;
+  } else if (r === 2) {
+    const ops = items.reduce((a, d) => a + Object.values(dis[d] || {}).filter(o => o && o.size).length, 0);
+    status = `<b>${ops}</b> opinion${ops === 1 ? '' : 's'} so far · ${vis[2] || fac ? '👁 opinions visible' : '🙈 opinions hidden — you see only your own'}`;
+  } else {
+    status = `<b>${items.filter(d => finalSize(d)).length}</b> of ${items.length} sized · <b>${items.filter(d => fin[d] && fin[d].owner).length}</b> with an owner${locked ? ' · 🔒 finished' : ''}`;
+  }
+  let html = `<div class="card"><div class="row between"><div class="rsteps">${MROUNDS.map((x, i) => `<span class="rstep ${i + 1 === r ? 'on' : ''} ${i + 1 < r ? 'done' : ''}">${i + 1} · ${x[0]}</span>`).join('')}</div><div class="row">${ctl}</div></div>
+    <p class="muted small" style="margin:10px 0 4px">${MROUNDS[r - 1][1]}</p><div class="small">${status}</div></div>`;
+
+  if (!items.length) {
+    c.innerHTML = html + `<div class="card"><h3>No deliverables yet</h3><p class="muted">${modulesOf().includes('impact') ? 'Add deliverables on the Impact Mapping board first' : 'The moderator adds the deliverables to estimate'}${mod ? ', or add them here.' : '.'}</p>${mod ? '<button class="btn" data-act="items">Add deliverables</button>' : ''}</div>`;
+    return;
+  }
+  const n = sizes.length;
+  if (r === 1) {
+    if (pid) {
+      const mine = items.filter(d => own[d] === pid && !(est[d] && est[d].size));
+      html += `<h3>Your cards (${mine.length})</h3><div class="tray mcol" data-size="">${mine.map(d => card(d, { drag: !locked, extra: sizeSel(d, '', 'msize') })).join('') || `<span class="muted small">${items.some(d => own[d] === pid) ? 'All your cards are placed ✔ — you can still move them between columns.' : 'Waiting for the moderator to deal the cards.'}</span>`}</div>`;
+    }
+    const can = d => !locked && (own[d] === pid || mod);
+    const shown = d => visible || own[d] === pid || (est[d] && est[d].by === pid);
+    const notPlaced = items.filter(d => !(est[d] && est[d].size) && own[d] !== pid);
+    const cols = sizes.map(s => col(s, s, items.filter(d => est[d] && est[d].size === s && shown(d)), d => ({ drag: can(d), extra: can(d) ? sizeSel(d, s, 'msize') : '' })));
+    const showNp = visible && notPlaced.length;
+    html += `<div class="mcols" style="--n:${n + (showNp ? 1 : 0)}">${showNp ? col('', 'Not placed', notPlaced, d => ({ drag: can(d), extra: can(d) ? sizeSel(d, '', 'msize') : '' }), 'np') : ''}${cols.join('')}</div>`;
+  } else if (r === 2) {
+    const btn = d => pid && !locked ? `<button class="lnk" data-act="opinion" data-d="${d}">✋ ${dis[d] && dis[d][pid] ? 'Edit my view' : 'I see it as…'}</button>` : '';
+    const np = items.filter(d => !(est[d] && est[d].size));
+    html += `<div class="mcols" style="--n:${n + (np.length ? 1 : 0)}">${np.length ? col('', 'Not placed', np, d => ({ extra: btn(d), below: opinions(d) }), 'np') : ''}${sizes.map(s => col(s, s, items.filter(d => est[d] && est[d].size === s), d => ({ extra: btn(d), below: opinions(d) }))).join('')}</div>`;
+  } else {
+    const can = !locked && (pid || mod);
+    const extra = d => {
+      const ch = est[d] && est[d].size && fin[d] && fin[d].size && fin[d].size !== est[d].size ? `<span class="chg">${esc(est[d].size)} → ${esc(fin[d].size)}</span>` : '';
+      return ch + `<select data-chg="mowner" data-d="${d}" ${locked ? 'disabled' : ''}><option value="">owner…</option>${ppl.map(([id, p]) => `<option value="${id}" ${fin[d] && fin[d].owner === id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>`;
+    };
+    const np = items.filter(d => !finalSize(d));
+    html += `<div class="mcols" style="--n:${n + (np.length ? 1 : 0)}">${np.length ? col('', 'Not sized', np, d => ({ drag: can, extra: extra(d), below: opinions(d) }), 'np') : ''}${sizes.map(s => col(s, s, items.filter(d => finalSize(d) === s), d => ({ drag: can, extra: extra(d), below: opinions(d) }))).join('')}</div>`;
+    const load = ppl.map(([id, p]) => { const ds = items.filter(d => fin[d] && fin[d].owner === id); const pts = ds.reduce((a, d) => a + (SIZE_W[sizes.indexOf(finalSize(d))] || 0), 0); return `<span><b>${esc(p.name)}</b> · ${ds.length} item${ds.length === 1 ? '' : 's'} · ${pts} pts</span>`; });
+    html += `<div class="load">${load.join('')}</div><p class="small muted">Points use a Fibonacci weight per size (${sizes.map((s, i) => `${esc(s)}=${SIZE_W[i] || '?'}`).join(', ')}) to compare workload.</p>`;
+  }
+  keepFocus(() => { c.innerHTML = html; });
+}
+function moveCard(d, size) {
+  const g = grp(), M = g.magic || {}, r = M.round || 1, pid = me(), own = M.owner || {};
+  if (M.locked) return;
+  if (r === 1) {
+    if (own[d] !== pid && !canMod()) { toast('You can place only your own cards in round 1.'); return; }
+    DB.set(GP(`magic/est/${d}`), size ? { size, by: pid || 'fac' } : null);
+  } else if (r === 3) {
+    DB.set(GP(`magic/final/${d}/size`), size || null);
+  }
+}
+function deal() {
+  const g = grp(), M = g.magic || {}, items = delivs(g), own = M.owner || {};
+  const present = peopleOf(g).filter(([, p]) => online(p)).map(([id]) => id);
+  const ppl = present.length ? present : peopleOf(g).map(([id]) => id);
+  if (!ppl.length) { toast('Nobody has joined this group yet.'); return; }
+  if (!items.length) { toast('No deliverables to deal.'); return; }
+  const unassigned = items.filter(d => !own[d] || !ppl.includes(own[d]));
+  const owner = {};
+  if (Object.keys(own).length && unassigned.length && unassigned.length < items.length) {
+    if (!confirm(`Deal ${unassigned.length} undealt card(s) to the people who have the fewest? (Choose Cancel to keep it as it is.)`)) return;
+    const cnt = {}; ppl.forEach(p => cnt[p] = 0);
+    items.forEach(d => { if (own[d] && cnt[own[d]] != null) { cnt[own[d]]++; owner[d] = own[d]; } });
+    shuffle(unassigned).forEach(d => { const p = shuffle(ppl).sort((a, b) => cnt[a] - cnt[b])[0]; owner[d] = p; cnt[p]++; });
+  } else {
+    if (Object.keys(own).length && !confirm('Deal all cards again, randomly? Sizes already placed are kept.')) return;
+    const ps = shuffle(ppl);
+    shuffle(items).forEach((d, i) => owner[d] = ps[i % ps.length]);
+  }
+  DB.set(GP('magic/owner'), owner);
+  toast(`Cards dealt to ${ppl.length} ${ppl.length === 1 ? 'person' : 'people'}`);
+}
+function suggestDistribution() {
+  const g = grp(), M = g.magic || {}, items = delivs(g), sizes = sizesOf(), fin = M.final || {}, est = M.est || {};
+  const ppl = peopleOf(g).map(([id]) => id);
+  if (!ppl.length) return;
+  if (items.some(d => fin[d] && fin[d].owner) && !confirm('Replace the current owners with a balanced suggestion?')) return;
+  const w = d => SIZE_W[sizes.indexOf((fin[d] && fin[d].size) || (est[d] && est[d].size))] || 1;
+  const load = {}; ppl.forEach(p => load[p] = 0);
+  const upd = {};
+  items.slice().sort((a, b) => w(b) - w(a)).forEach(d => { const p = shuffle(ppl).sort((a, b) => load[a] - load[b])[0]; load[p] += w(d); upd[`${d}/owner`] = p; });
+  DB.update(GP('magic/final'), upd);
+}
+function openOpinion(d) {
+  const g = grp(), M = g.magic || {}, nodes = validNodes(g), pid = me(), sizes = sizesOf();
+  const mine = (M.dis && M.dis[d] && M.dis[d][pid]) || {};
+  App.opSize = mine.size || null;
+  openModal(`<h3>How do you see it?</h3><p><b>${esc(nodes[d] ? nodes[d].text : '')}</b><br><span class="small muted">Round 1 estimate: <b>${esc((M.est && M.est[d] && M.est[d].size) || '–')}</b></span></p>
+    <div class="row szpick" id="szpick">${sizes.map(s => `<button class="btn sm ${mine.size === s ? 'y' : 'ghost'}" data-act="oppick" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+    <label class="f">Why? ("it should be …, because …")</label><textarea id="opnote" rows="3" maxlength="300">${esc(mine.note || '')}</textarea>
+    <div class="row" style="margin-top:12px"><button class="btn y" data-act="opsave" data-d="${d}">Save</button>${mine.size ? `<button class="btn ghost" data-act="opdel" data-d="${d}">Remove my view</button>` : ''}<button class="btn ghost" data-act="mclose">Cancel</button></div>`);
+}
+
+/* =====================================================================
+   3. WIDE-BAND DELPHI
+   ===================================================================== */
+function diffFlags(list, th) {
+  return list.map((e, i) => {
+    const f = {};
+    ['o', 'm', 'p'].forEach(k => {
+      const a = num(e[k]); if (a == null) return;
+      list.forEach((x, j) => {
+        if (j === i) return; const b = num(x[k]); if (b == null) return;
+        const lo = Math.min(a, b), hi = Math.max(a, b);
+        if ((lo === 0 && hi > 0) || (lo > 0 && hi / lo - 1 > th)) f[k] = true;
+      });
+    });
+    return f;
+  });
+}
+const spreadOf = r => { const o = num(r.o), m = num(r.m), p = num(r.p); return o != null && p != null && m ? (p - o) / m : null; };
+function roleOrder(list) { const base = rolesOf(); return [...base.filter(r => list.includes(r)), ...list.filter(r => !base.includes(r)).sort()]; }
+function estimatesByRole(d) {
+  const D = grp().delphi || {}, est = (D.est && D.est[d]) || {}, by = {};
+  Object.entries(est).forEach(([pid, e]) => { if (e && e.role) (by[e.role] = by[e.role] || []).push({ pid, ...e }); });
+  return by;
+}
+function fromEstimates(d, showValues) {
+  const by = estimatesByRole(d);
+  if (!showValues) return roleOrder(Object.keys(by)).map(role => ({ role, o: '', m: '', p: '', note: '' }));
+  return roleOrder(Object.keys(by)).map(role => {
+    const l = by[role], a = k => { const v = avg(l.map(e => num(e[k]))); return v == null ? '' : Math.round(v * 10) / 10; };
+    return { role, o: a('o'), m: a('m'), p: a('p'), note: '' };
+  });
+}
+function finalDraft(d, showValues) {
+  if (App.drafts[d]) return App.drafts[d];
+  const D = grp().delphi || {}, fin = D.final && D.final[d];
+  if (fin && fin.rows) return arr(fin.rows).map(r => ({ role: r.role || '', o: r.o ?? '', m: r.m ?? '', p: r.p ?? '', note: r.note || '' }));
+  return fromEstimates(d, showValues);
+}
+function renderDelphi() {
+  const c = $('#content'), g = grp(), D = g.delphi || {}, items = delivs(g), nodes = validNodes(g);
+  const pid = me(), mod = canMod(), fac = isFac() && !pid, th = thOf(), ppl = peopleOf(g);
+  if (D.current !== App.lastCur) { App.lastCur = D.current; App.dview = null; }
+  if (!items.length) {
+    c.innerHTML = `<div class="card"><h3>No deliverables yet</h3><p class="muted">${modulesOf().includes('impact') ? 'Add deliverables on the Impact Mapping board first' : 'The moderator adds the deliverables to estimate'}${mod ? ', or add them here.' : '.'}</p>${mod ? '<button class="btn" data-act="items">Add deliverables</button>' : ''}</div>`;
+    return;
+  }
+  const cur = items.includes(D.current) ? D.current : items[0];
+  const d = App.dview && items.includes(App.dview) ? App.dview : cur;
+  App.curD = d;
+  const idx = items.indexOf(d);
+  const est = (D.est && D.est[d]) || {}, vis = !!(D.vis && D.vis[d]) || fac, round = (D.round && D.round[d]) || 1;
+  const prev = (D.hist && D.hist[d] && D.hist[d]['r' + (round - 1)]) || {};
+  const fin = D.final && D.final[d];
+  const msz = magicSize(g, d);
+
+  // list
+  const list = `<div class="card" style="padding:12px"><div class="row between"><h3 style="margin:0">Deliverables</h3>${mod ? '<button class="btn sm ghost" data-act="items">Edit</button>' : ''}</div><p class="small muted" style="margin:4px 0 10px">${mod ? 'Click a deliverable to take the whole group there.' : 'The moderator leads; you can look at other items too.'}</p>
+    ${items.map((id, i) => { const ne = Object.keys((D.est && D.est[id]) || {}).length, f = D.final && D.final[id]; const tot = f ? sum(arr(f.rows).map(r => pert({ o: num(r.o), m: num(r.m), p: num(r.p) }))) : null; const ms = magicSize(g, id);
+      return `<div class="ditem ${id === d ? 'on' : ''}" data-act="dview" data-d="${id}"><b>${i + 1}.</b> ${esc(nodes[id].text || '(empty)')}<div class="dm">${ms ? `<span class="sizeb">${esc(ms)}</span>` : ''}${id === cur ? '<span class="tag c">group is here</span>' : ''}<span>${ne} estimate${ne === 1 ? '' : 's'}</span>${f ? `<span class="tag g">✓ ${fmt(tot)} MD</span>` : ''}</div></div>`; }).join('')}</div>`;
+
+  // header
+  const ctl = mod ? `<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-act="dnav" data-dir="-1" ${idx <= 0 ? 'disabled' : ''}>◀ Previous</button><button class="btn sm ghost" data-act="dnav" data-dir="1" ${idx >= items.length - 1 ? 'disabled' : ''}>Next ▶</button>
+      <button class="btn sm ${D.vis && D.vis[d] ? 'ghost' : 'y'}" data-act="dvis">${D.vis && D.vis[d] ? '🙈 Hide estimates' : '👁 Show estimates'}</button>
+      <button class="btn sm ghost" data-act="dreround" title="Keep this round's numbers for reference and estimate again">↻ Estimate again (round ${round + 1})</button></div>` : '';
+  const head = `<div class="card"><div class="row between" style="align-items:flex-start"><div><div class="small muted">Deliverable ${idx + 1} of ${items.length}${pathOf(d, nodes) ? ' · ' + esc(pathOf(d, nodes)) : ''} · round ${round}</div><h2 style="margin-top:4px">${esc(nodes[d].text || '(empty)')}</h2>${d !== cur ? `<div class="small"><span class="tag">preview</span> the group is on another deliverable</div>` : ''}</div>${msz ? `<div style="text-align:center"><div class="small muted">Magic size</div><span class="sizeb big">${esc(msz)}</span></div>` : ''}</div>${ctl}</div>`;
+
+  // my estimate
+  let mine = '';
+  if (pid) {
+    const e = est[pid] || {}, myRole = e.role || (g.people && g.people[pid] && g.people[pid].role) || rolesOf()[0];
+    const roles = rolesOf().includes(myRole) ? rolesOf() : [...rolesOf(), myRole];
+    const o = num(e.o), m = num(e.m), p = num(e.p);
+    const warn = o != null && m != null && p != null && !(o <= m && m <= p) ? '<div class="warn">⚠ Usually optimistic ≤ most likely ≤ pessimistic.</div>' : '';
+    const pv = prev[pid];
+    mine = `<div class="card"><div class="row between"><h3 style="margin:0">Your estimate <span class="small muted">· man-days (MD)</span></h3><span class="small muted">${e.at ? 'saved ' + timeStr(e.at) : 'not given yet'}</span></div>
+      <div class="row est" style="margin-top:6px">
+        <div><label class="f">Your role</label><select id="drole" data-chg="drole" style="min-width:160px">${roles.map(r => `<option ${r === myRole ? 'selected' : ''}>${esc(r)}</option>`).join('')}<option value="__other">Other…</option></select></div>
+        <div><label class="f">Optimistic</label><input id="eo" data-inp="dest" inputmode="decimal" autocomplete="off" value="${esc(e.o ?? '')}"></div>
+        <div><label class="f">Most likely</label><input id="em" data-inp="dest" inputmode="decimal" autocomplete="off" value="${esc(e.m ?? '')}"></div>
+        <div><label class="f">Pessimistic</label><input id="ep" data-inp="dest" inputmode="decimal" autocomplete="off" value="${esc(e.p ?? '')}"></div>
+        <div><label class="f">Expected (O+4M+P)/6</label><div class="kv">${fmt(pert({ o, m, p }))}</div></div>
+      </div>${warn}${pv ? `<div class="small muted" style="margin-top:6px">Your previous round: ${fmt(num(pv.o))} / ${fmt(num(pv.m))} / ${fmt(num(pv.p))}</div>` : ''}</div>`;
+  }
+
+  // estimates table
+  const by = estimatesByRole(d), roleList = roleOrder(Object.keys(by));
+  const nEst = Object.keys(est).length;
+  let table;
+  if (!vis) {
+    const waiting = ppl.filter(([id, p]) => online(p) && !est[id]).map(([, p]) => p.name);
+    table = `<p class="muted">🙈 Estimates are hidden until the moderator shows them. <b>${nEst}</b> submitted.</p>
+      <div class="row">${Object.keys(est).map(id => `<span class="pchip on">✓ ${esc(nameOf(id))} <small>${esc(est[id].role || '')}</small></span>`).join('')}${waiting.map(n => `<span class="pchip">${esc(n)} <small>thinking…</small></span>`).join('')}</div>`;
+  } else if (!nEst) {
+    table = '<p class="muted">No estimates yet.</p>';
+  } else {
+    let rows = '';
+    roleList.forEach(role => {
+      const l = by[role], flags = diffFlags(l, th);
+      l.forEach((e, i) => {
+        const sp = spreadOf(e), pv = prev[e.pid], f = flags[i];
+        const cell = k => `<td class="num ${f[k] ? 'hl' : ''}">${fmt(num(e[k]))}${pv ? `<span class="prev">was ${fmt(num(pv[k]))}</span>` : ''}</td>`;
+        rows += `<tr>${i === 0 ? `<td rowspan="${l.length}"><b>${esc(role)}</b></td>` : ''}<td>${esc(nameOf(e.pid) !== '—' ? nameOf(e.pid) : e.name || '')}</td>${cell('o')}${cell('m')}${cell('p')}<td class="num"><b>${fmt(pert({ o: num(e.o), m: num(e.m), p: num(e.p) }))}</b></td><td class="num ${sp != null && sp > th ? 'wide' : ''}">${pct(sp)}</td></tr>`;
+      });
+    });
+    table = `<table><tr><th>Role</th><th>Person</th><th class="num">Optimistic</th><th class="num">Most likely</th><th class="num">Pessimistic</th><th class="num">Expected</th><th class="num" title="(P − O) / M">Range</th></tr>${rows}</table>
+      <div class="legend"><span><i style="background:#fde2e3"></i>differs by more than ${Math.round(th * 100)}% from another estimate of the same role</span><span><i style="background:#fff3cd"></i>range (pessimistic − optimistic) / most likely above ${Math.round(th * 100)}%</span></div>`;
+  }
+  const estCard = `<div class="card"><div class="row between"><h3 style="margin:0">Estimates</h3><span class="small muted">${nEst} of ${ppl.length} people</span></div><div style="margin-top:10px;overflow-x:auto">${table}</div></div>`;
+
+  // final table
+  const rows = finalDraft(d, vis);
+  const totals = ['o', 'm', 'p'].map(k => sum(rows.map(r => num(r[k]))));
+  const totE = sum(rows.map(r => pert({ o: num(r.o), m: num(r.m), p: num(r.p) })));
+  const roleAvg = role => { const l = by[role]; if (!l || !vis) return null; return { o: avg(l.map(e => num(e.o))), m: avg(l.map(e => num(e.m))), p: avg(l.map(e => num(e.p))) }; };
+  let fbody;
+  if (mod) {
+    fbody = rows.map((r, i) => {
+      const ra = roleAvg(r.role);
+      const fl = k => ra && ra[k] != null && num(r[k]) != null && Math.min(ra[k], num(r[k])) > 0 && Math.max(ra[k], num(r[k])) / Math.min(ra[k], num(r[k])) - 1 > th;
+      return `<tr><td><input id="fv-${i}-role" data-inp="fin" data-i="${i}" data-k="role" value="${esc(r.role)}" style="min-width:130px"></td>${['o', 'm', 'p'].map(k => `<td class="${fl(k) ? 'hl' : ''}"><input id="fv-${i}-${k}" data-inp="fin" data-i="${i}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(r[k])}"></td>`).join('')}<td class="num"><b>${fmt(pert({ o: num(r.o), m: num(r.m), p: num(r.p) }))}</b></td><td><input id="fv-${i}-note" data-inp="fin" data-i="${i}" data-k="note" value="${esc(r.note)}" placeholder="assumptions, risks…"></td><td><button class="btn sm ghost" data-act="ddelrow" data-i="${i}" title="Remove row">×</button></td></tr>`;
+    }).join('');
+  } else {
+    fbody = fin ? rows.map(r => `<tr><td><b>${esc(r.role)}</b></td>${['o', 'm', 'p'].map(k => `<td class="num">${fmt(num(r[k]))}</td>`).join('')}<td class="num"><b>${fmt(pert({ o: num(r.o), m: num(r.m), p: num(r.p) }))}</b></td><td class="small">${esc(r.note)}</td></tr>`).join('') : '';
+  }
+  const showFinal = mod || fin;
+  const finCard = showFinal ? `<div class="card"><div class="row between"><h3 style="margin:0">Final estimate per role</h3><span class="small muted">${fin ? `Saved ${timeStr(fin.at)} by ${esc(fin.by || '')}` : 'Not saved yet'}${App.drafts[d] ? ' · <b style="color:#9a6b00">unsaved changes</b>' : ''}</span></div>
+      ${mod ? `<p class="small muted" style="margin:6px 0">Starts from the average per role${vis ? '' : ' (shown once estimates are visible)'}. Edit after the discussion and save. Red = differs by more than ${Math.round(th * 100)}% from that role's average estimate.</p>` : ''}
+      <div style="overflow-x:auto"><table class="ftab"><tr><th>Role</th><th class="num">Optimistic</th><th class="num">Most likely</th><th class="num">Pessimistic</th><th class="num">Expected</th><th>Note</th>${mod ? '<th></th>' : ''}</tr>${fbody}
+      <tr class="tot"><td>Total</td>${totals.map(t => `<td class="num">${fmt(t)}</td>`).join('')}<td class="num">${fmt(totE)} MD</td><td colspan="${mod ? 2 : 1}"></td></tr></table></div>
+      ${mod ? `<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-act="daddrow">+ Role</button><button class="btn sm ghost" data-act="dfill" ${vis ? '' : 'disabled'}>Reset to averages</button>${App.drafts[d] ? '<button class="btn sm ghost" data-act="dundo">Discard changes</button>' : ''}<button class="btn sm y" data-act="dsave">Save final estimate</button></div>` : ''}</div>`
+    : `<div class="card"><h3>Final estimate per role</h3><p class="muted small">The facilitator or moderator saves the final numbers after the discussion.</p></div>`;
+
+  keepFocus(() => { c.innerHTML = `<div class="dgrid"><div>${list}</div><div>${head}${mine}${estCard}${finCard}</div></div>`; });
+}
+function saveMyEstimate() {
+  const d = App.curD, pid = me(); if (!d || !pid) return;
+  let role = $('#drole') ? $('#drole').value : ''; if (role === '__other') role = '';
+  if (!role) role = (grp().people[pid] || {}).role || rolesOf()[0];
+  const v = id => { const x = $('#' + id); return x ? num(x.value) : null; };
+  DB.set(GP(`delphi/est/${d}/${pid}`), { role, o: v('eo'), m: v('em'), p: v('ep'), name: nameOf(pid), at: Date.now() });
+}
+
+/* =====================================================================
+   SUMMARY
+   ===================================================================== */
+function summaryData() {
+  const g = grp(), nodes = validNodes(g), items = delivs(g), D = g.delphi || {}, M = g.magic || {}, fac = isFac() && !me();
+  const roleSet = new Set();
+  const rows = items.map(d => {
+    const fin = D.final && D.final[d];
+    let per, saved = false;
+    if (fin && fin.rows) { saved = true; per = arr(fin.rows).filter(r => r && r.role).map(r => ({ role: r.role, o: num(r.o), m: num(r.m), p: num(r.p) })); }
+    else if ((D.vis && D.vis[d]) || fac) { const by = estimatesByRole(d); per = Object.entries(by).map(([role, l]) => ({ role, o: avg(l.map(e => num(e.o))), m: avg(l.map(e => num(e.m))), p: avg(l.map(e => num(e.p))) })); }
+    else per = [];
+    per.forEach(r => roleSet.add(r.role));
+    const owner = M.final && M.final[d] && M.final[d].owner;
+    return { d, text: nodes[d].text || '', path: pathOf(d, nodes), size: magicSize(g, d) || '', owner: owner ? nameOf(owner) : '', saved, per,
+      tot: { o: sum(per.map(r => r.o)), m: sum(per.map(r => r.m)), p: sum(per.map(r => r.p)), e: sum(per.map(r => pert(r))) } };
+  });
+  return { rows, roles: roleOrder([...roleSet]) };
+}
+function renderSummary() {
+  const c = $('#content'), g = grp(), nodes = validNodes(g), { kids, roots } = tree(nodes), mods = modulesOf();
+  const li = id => `<li><span class="k">${LV[nodes[id].type].label}</span>${esc(nodes[id].text || '(empty)')}${kids[id] ? `<ul>${kids[id].map(li).join('')}</ul>` : ''}</li>`;
+  const { rows, roles } = summaryData();
+  const grand = { o: sum(rows.map(r => r.tot.o)), m: sum(rows.map(r => r.tot.m)), p: sum(rows.map(r => r.tot.p)), e: sum(rows.map(r => r.tot.e)) };
+  const roleTot = role => sum(rows.map(r => { const x = r.per.find(p => p.role === role); return x ? pert(x) : null; }));
+  let html = `<div class="card"><div class="row between"><h2 style="margin:0">Summary · ${esc(g.name)}</h2><div class="row"><button class="btn sm ghost" data-act="copyoutline">Copy impact map as text</button><button class="btn sm y" data-act="csv">Download CSV</button></div></div></div>`;
+  if (mods.includes('impact')) html += `<div class="card"><h3>Impact map</h3><div class="tree">${roots.length ? `<ul>${roots.map(li).join('')}</ul>` : '<p class="muted">Empty.</p>'}</div></div>`;
+  html += `<div class="card"><h3>Deliverables &amp; estimates</h3><div style="overflow-x:auto"><table><tr><th>#</th><th>Deliverable</th>${mods.includes('magic') ? '<th>Size</th><th>Owner</th>' : ''}${roles.map(r => `<th class="num">${esc(r)}</th>`).join('')}<th class="num">Expected MD</th><th class="num">Range (O – P)</th></tr>
+    ${rows.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.text)}</b>${r.path ? `<div class="small muted">${esc(r.path)}</div>` : ''}</td>${mods.includes('magic') ? `<td>${r.size ? `<span class="sizeb">${esc(r.size)}</span>` : '–'}</td><td class="small">${esc(r.owner) || '–'}</td>` : ''}${roles.map(role => { const x = r.per.find(p => p.role === role); return `<td class="num" ${r.saved ? '' : 'style="font-style:italic;color:var(--muted)"'}>${x ? fmt(pert(x)) : ''}</td>`; }).join('')}<td class="num"><b>${fmt(r.tot.e)}</b>${r.per.length && !r.saved ? ' <span class="small muted">draft</span>' : ''}</td><td class="num small">${r.tot.o != null ? fmt(r.tot.o) + ' – ' + fmt(r.tot.p) : ''}</td></tr>`).join('')}
+    <tr class="tot"><td></td><td>Total</td>${mods.includes('magic') ? '<td></td><td></td>' : ''}${roles.map(role => `<td class="num">${fmt(roleTot(role))}</td>`).join('')}<td class="num">${fmt(grand.e)}</td><td class="num">${grand.o != null ? fmt(grand.o) + ' – ' + fmt(grand.p) : ''}</td></tr></table></div>
+    <p class="small muted">Expected = (O + 4M + P) / 6 per role. Saved final estimates in black; averages of visible, not yet saved estimates in grey italics.</p></div>`;
+  c.innerHTML = html;
+}
+function downloadCSV() {
+  const g = grp(), { rows, roles } = summaryData();
+  const q = v => { const s = v == null ? '' : String(v); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const n = v => v == null ? '' : String(Math.round(v * 10) / 10);
+  const head = ['#', 'Deliverable', 'Path', 'Magic size', 'Owner', ...roles.flatMap(r => [`${r} O`, `${r} M`, `${r} P`, `${r} Expected`]), 'Total O', 'Total M', 'Total P', 'Total expected', 'Final saved'];
+  const lines = [head.map(q).join(',')];
+  rows.forEach((r, i) => lines.push([i + 1, r.text, r.path, r.size, r.owner, ...roles.flatMap(role => { const x = r.per.find(p => p.role === role); return x ? [n(x.o), n(x.m), n(x.p), n(pert(x))] : ['', '', '', '']; }), n(r.tot.o), n(r.tot.m), n(r.tot.p), n(r.tot.e), r.saved ? 'yes' : 'no'].map(q).join(',')));
+  const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `scope-lab-${App.code}-${(g.name || App.gid).replace(/\W+/g, '-')}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* =====================================================================
+   EVENTS
+   ===================================================================== */
+const ACT = {
+  gojoin() { const c = ($('#jc').value || '').trim().toUpperCase(); if (c.length === 5) location.hash = '#/s/' + c; else toast('The code has 5 characters'); },
+  create: () => createSession(),
+  dojoin: () => doJoin(),
+  copy: el => copyText(el.dataset.text),
+  mclose: () => closeModal(),
+  // facilitator
+  savesettings() {
+    const mods = MOD_ORDER.filter(m => $('#sm-' + m).checked);
+    if (!mods.length) { toast('Choose at least one module'); return; }
+    const list = id => $(id).value.split(',').map(x => x.trim()).filter(Boolean);
+    const sizes = list('#ss'), roles = list('#sr');
+    if (sizes.length < 2) { toast('Give at least two sizes'); return; }
+    DB.update(SP(), { title: $('#st').value.trim() || 'Scope Lab workshop', caseText: $('#sc').value, modules: mods, sizes, roles: roles.length ? roles : DEF.roles, threshold: num($('#sth').value) || DEF.threshold }).then(() => toast('Settings saved'));
+  },
+  addg() {
+    const gs = App.sess.groups || {}; let i = 1; while (gs['g' + i]) i++;
+    DB.set(SP('groups/g' + i), { name: 'Group ' + i, stage: modulesOf()[0] });
+  },
+  delg(el) { const g = App.sess.groups[el.dataset.gid]; if (confirm(`Delete ${g.name} and all its work?`)) DB.set(SP('groups/' + el.dataset.gid), null); },
+  // group
+  tab(el) { App.tab = el.dataset.tab; renderGroup(); },
+  asparticipant() { App.forceJoin = true; renderJoin(App.gid); },
+  claimmod() { const pid = me(); if (pid) DB.set(GP('moderator'), pid); },
+  items: () => openItems(),
+  additem() {
+    const t = ($('#newItem').value || '').trim(); if (!t) return;
+    const nodes = validNodes(grp()), ds = Object.values(nodes).filter(n => n.type === 'deliv');
+    DB.set(GP('nodes/' + newId()), { type: 'deliv', text: t, parent: null, x: LANE_X[3], y: ds.length ? Math.max(...ds.map(n => n.y || 0)) + 110 : 50, by: me() || 'fac', at: Date.now() });
+    $('#newItem').value = ''; $('#newItem').focus();
+  },
+  delitem(el) { if (confirm('Delete this deliverable and its estimates?')) DB.set(GP('nodes/' + el.dataset.d), null); },
+  // impact
+  addnode(el) { addNode(el.dataset.type, null); },
+  addchild(el) { const id = el.closest('.note').dataset.id, n = validNodes(grp())[id]; if (n) addNode(LEVELS[LEVELS.indexOf(n.type) + 1], id); },
+  delnode(el) {
+    const id = el.closest('.note').dataset.id, nodes = validNodes(grp()), { kids } = tree(nodes);
+    const all = []; const walk = x => { all.push(x); (kids[x] || []).forEach(walk); }; walk(id);
+    const txt = nodes[id].text ? `"${nodes[id].text.slice(0, 60)}"` : 'this note';
+    if ((all.length > 1 || nodes[id].text) && !confirm(all.length > 1 ? `Delete ${txt} and ${all.length - 1} note(s) under it?` : `Delete ${txt}?`)) return;
+    const upd = {}; all.forEach(x => upd[x] = null); DB.update(GP('nodes'), upd);
+  },
+  unlink(el) { if (confirm('Remove this link?')) DB.set(GP(`nodes/${el.dataset.child}/parent`), null); },
+  zoom(el) { const Z = [0.4, 0.5, 0.67, 0.8, 1, 1.25, 1.5]; let i = Z.indexOf(App.zoom); if (i < 0) i = 4; App.zoom = Z[Math.max(0, Math.min(Z.length - 1, i + (+el.dataset.z)))]; applyZoom(); },
+  tidy() { if (confirm('Arrange all notes into a tree, column by column?')) tidy(); },
+  // magic
+  deal: () => deal(),
+  mvis() { const M = grp().magic || {}, r = M.round || 1; DB.set(GP(`magic/vis/${r}`), !(M.vis && M.vis[r])); },
+  mround(el) { const r = +el.dataset.r; if (r >= 1 && r <= 3) DB.set(GP('magic/round'), r); },
+  mlock() { const M = grp().magic || {}; DB.set(GP('magic/locked'), !M.locked); },
+  msuggest: () => suggestDistribution(),
+  opinion(el) { openOpinion(el.dataset.d); },
+  oppick(el) { App.opSize = el.dataset.s; document.querySelectorAll('#szpick .btn').forEach(b => { b.classList.toggle('y', b.dataset.s === App.opSize); b.classList.toggle('ghost', b.dataset.s !== App.opSize); }); },
+  opsave(el) { if (!App.opSize) { toast('Pick a size'); return; } DB.set(GP(`magic/dis/${el.dataset.d}/${me()}`), { size: App.opSize, note: $('#opnote').value.trim(), at: Date.now() }); closeModal(); },
+  opdel(el) { DB.set(GP(`magic/dis/${el.dataset.d}/${me()}`), null); closeModal(); },
+  // delphi
+  dview(el) { if (canMod()) { App.dview = null; DB.set(GP('delphi/current'), el.dataset.d); } else { App.dview = el.dataset.d; renderTab(); } },
+  dnav(el) { const items = delivs(grp()), i = items.indexOf(App.curD) + (+el.dataset.dir); if (items[i]) DB.set(GP('delphi/current'), items[i]); },
+  dvis() { const D = grp().delphi || {}, d = App.curD; DB.set(GP(`delphi/vis/${d}`), !(D.vis && D.vis[d])); },
+  dreround() {
+    const D = grp().delphi || {}, d = App.curD, r = (D.round && D.round[d]) || 1;
+    if (!confirm(`Start round ${r + 1} for this deliverable? Current estimates are kept for reference and everyone estimates again, hidden.`)) return;
+    DB.update(GP('delphi'), { [`hist/${d}/r${r}`]: (D.est && D.est[d]) || null, [`est/${d}`]: null, [`vis/${d}`]: false, [`round/${d}`]: r + 1 });
+  },
+  dfill() { App.drafts[App.curD] = fromEstimates(App.curD, true); renderTab(); },
+  dundo() { delete App.drafts[App.curD]; renderTab(); },
+  daddrow() { const d = App.curD, D = grp().delphi || {}; const rows = App.drafts[d] = clone(finalDraft(d, !!(D.vis && D.vis[d]))); rows.push({ role: '', o: '', m: '', p: '', note: '' }); renderTab(); setTimeout(() => { const x = $(`#fv-${rows.length - 1}-role`); if (x) x.focus(); }, 0); },
+  ddelrow(el) { const d = App.curD, D = grp().delphi || {}; const rows = App.drafts[d] = clone(finalDraft(d, !!(D.vis && D.vis[d]))); rows.splice(+el.dataset.i, 1); renderTab(); },
+  dsave() {
+    const d = App.curD, D = grp().delphi || {};
+    const rows = finalDraft(d, !!(D.vis && D.vis[d])).filter(r => (r.role || '').trim()).map(r => ({ role: r.role.trim(), o: num(r.o), m: num(r.m), p: num(r.p), note: (r.note || '').trim() }));
+    if (!rows.length) { toast('Add at least one role'); return; }
+    DB.set(GP(`delphi/final/${d}`), { rows, at: Date.now(), by: me() ? nameOf(me()) : 'Facilitator' }).then(() => { delete App.drafts[d]; renderTab(); toast('Final estimate saved'); });
+  },
+  // summary
+  csv: () => downloadCSV(),
+  copyoutline() {
+    const nodes = validNodes(grp()), { kids, roots } = tree(nodes);
+    const lines = []; const walk = (id, dep) => { lines.push('  '.repeat(dep) + `- [${LV[nodes[id].type].label}] ${nodes[id].text || ''}`); (kids[id] || []).forEach(k => walk(k, dep + 1)); };
+    roots.forEach(r => walk(r, 0)); copyText(lines.join('\n'));
+  }
+};
+const CHG = {
+  jrole(el) { $('#jro').style.display = el.value === '__other' ? 'block' : 'none'; if (el.value === '__other') $('#jro').focus(); },
+  gname(el) { DB.set(SP(`groups/${el.dataset.gid}/name`), el.value.trim() || 'Group'); },
+  gstage(el) { DB.set(SP(`groups/${el.dataset.gid}/stage`), el.value); },
+  gmod(el) { DB.set(SP(`groups/${el.dataset.gid}/moderator`), el.value || null); },
+  allstage(el) { if (!el.value) return; const upd = {}; Object.keys(App.sess.groups || {}).forEach(gid => { if (App.sess.groups[gid]) upd[`${gid}/stage`] = el.value; }); DB.update(SP('groups'), upd).then(() => toast('All groups moved to ' + MODS[el.value])); el.value = ''; },
+  stage(el) { DB.set(GP('stage'), el.value); },
+  mod(el) { DB.set(GP('moderator'), el.value || null); },
+  msize(el) { moveCard(el.dataset.d, el.value); },
+  mowner(el) { DB.set(GP(`magic/final/${el.dataset.d}/owner`), el.value || null); },
+  drole(el) {
+    let role = el.value;
+    if (role === '__other') { role = (prompt('Your role:') || '').trim(); if (!role) { renderTab(); return; } }
+    const pid = me(); DB.set(GP(`people/${pid}/role`), role);
+    const D = grp().delphi || {}, e = D.est && D.est[App.curD] && D.est[App.curD][pid];
+    if (e) DB.set(GP(`delphi/est/${App.curD}/${pid}/role`), role);
+  }
+};
+const INP = {
+  dest() { saveMyEstimate(); },
+  fin(el) {
+    const d = App.curD, D = grp().delphi || {};
+    const rows = App.drafts[d] = App.drafts[d] || clone(finalDraft(d, !!(D.vis && D.vis[d])));
+    if (rows[+el.dataset.i]) rows[+el.dataset.i][el.dataset.k] = el.value;
+    renderTab();
+  }
+};
+document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && ACT[el.dataset.act]) { if (el.tagName === 'A') e.preventDefault(); ACT[el.dataset.act](el, e); } });
+document.addEventListener('change', e => { const el = e.target.closest('[data-chg]'); if (el && CHG[el.dataset.chg]) CHG[el.dataset.chg](el, e); });
+document.addEventListener('input', e => { const el = e.target.closest('[data-inp]'); if (el && INP[el.dataset.inp]) INP[el.dataset.inp](el, e); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && App.modalKind) closeModal(); if (e.key === 'Enter' && e.target.id === 'jn') doJoin(); });
+// drag & drop of Magic Estimation cards
+document.addEventListener('dragstart', e => { const c = e.target.closest && e.target.closest('.mcard.dr'); if (!c) return; e.dataTransfer.setData('text/plain', c.dataset.d); e.dataTransfer.effectAllowed = 'move'; });
+document.addEventListener('dragover', e => { const col = e.target.closest && e.target.closest('.mcol'); if (!col) return; e.preventDefault(); document.querySelectorAll('.mcol.over').forEach(x => x !== col && x.classList.remove('over')); col.classList.add('over'); });
+document.addEventListener('dragleave', e => { const col = e.target.closest && e.target.closest('.mcol'); if (col && !col.contains(e.relatedTarget)) col.classList.remove('over'); });
+document.addEventListener('drop', e => { const col = e.target.closest && e.target.closest('.mcol'); if (!col) return; e.preventDefault(); col.classList.remove('over'); const d = e.dataTransfer.getData('text/plain'); if (d) moveCard(d, col.dataset.size); });
+
+/* =====================================================================
+   START
+   ===================================================================== */
+initDB().then(route);
+</script>
+</body>
+</html>
