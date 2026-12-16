@@ -2,6 +2,8 @@
 
 An online workshop tool for remote groups: break a big initiative down and estimate it together, live. Groups work in parallel on the same case. Lean Agile Ninja look: black + yellow (#fadd10), Poppins.
 
+**Languages:** Polish and English. Use the PL / EN switch in the header. The app starts in the browser's language and remembers each person's choice. A session created in Polish starts with the Polish case and Polish role names; the facilitator can edit both. Technique names (Impact Mapping, Magic Estimation, Wide-band Delphi) stay in English in both languages.
+
 Three techniques, run in order or as separate modules:
 
 1. **Impact Mapping**: a live board, like a Mural board, where everyone in the group adds and edits notes at the same time. It has four columns: Goal (Why) → Actors (Who) → Impacts / actor goals (How) → Deliverables (What). Links between notes are drawn as arrows. Each note shows its author.
