@@ -11,13 +11,11 @@ Three techniques, run in order or as separate modules:
    - *Round 1, silent sorting:* deliverables are dealt randomly to the people in the group. Everyone places their cards in size columns (XS, S, L, XXL by default). The moderator hides the estimates, then shows them.
    - *Round 2, challenge:* everyone can leave hidden "I see it as …, because …" opinions on any card. The moderator then shows them.
    - *Round 3, agree:* the group talks through the cards and drags them to their agreed final size. Then the moderator finishes the round.
-3. **Wide-band Delphi**: the group goes through the deliverables one by one. Each person gives optimistic / most likely / pessimistic man-days for their role (Developer, Mobile engineer, QA, Architect, Security, or a role they type in). Estimates stay hidden until the moderator shows them. The table highlights:
-   - **red:** a value differs by more than the threshold (30% by default) from another estimate of the same role;
-   - **amber:** the range (P − O) / M is above the threshold.
+3. **Wide-band Delphi**: the group goes through the deliverables one by one. Everyone estimates every deliverable: min / most likely / max man-days of work for their competence (Developer, Mobile engineer, QA, Architect, Security, or a role they type in). This is the effort the competence needs, not necessarily that person's own share or future work. Estimates stay hidden until the moderator shows them. A value is highlighted **red** when estimates of the same role differ by more than the threshold (30% by default).
 
-   The facilitator or moderator edits the final per-role table and saves it. "Estimate again" starts another Delphi round and keeps the previous numbers for reference.
+   The forecast has one row per role, with no averaging and no PERT. A role with a single estimate is filled in automatically; where a role has several, the moderator clicks **Use** on the estimate the group agrees on, corrects it by hand if needed and saves the forecast. "Estimate again" starts another Delphi round and keeps the previous numbers for reference.
 
-The **Summary** tab shows the impact map as an outline, plus sizes and per-role expected MD (PERT, (O + 4M + P) / 6) with totals. You can export it as CSV.
+The **Summary** tab shows the impact map as an outline, plus, for each deliverable, the saved forecast: min / most likely / max man-days per role, with sums per deliverable and in total. You can export it as CSV.
 
 ## Files
 | File | Purpose |

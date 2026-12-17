@@ -138,7 +138,6 @@ details.case summary{cursor:pointer;font-weight:600;font-size:13px}
 .est{align-items:flex-end}.est>div{min-width:110px}.est input{max-width:120px}
 .kv{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;padding:2px 0}
 td.hl{background:#fde2e3;font-weight:700}
-td.wide{background:#fff3cd}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px}
 .prev{display:block;font-size:10.5px;color:var(--muted);font-weight:400}
@@ -192,7 +191,7 @@ en: {
   nGroups: 'Number of groups', create: 'Create new session', yourSessions: 'Your sessions', openDash: 'Open dashboard', how: 'How it works',
   how1: 'From the case, each group agrees the goal, the actors, the impact each actor needs to make, and the deliverables that support it — together on one live board.',
   how2: 'Deliverables are dealt randomly. Everyone sizes their cards in silence; the moderator reveals the board. Round 2: hidden "I see it as…" opinions. Round 3: agree the final sizes.',
-  how3: 'One deliverable at a time, each role gives optimistic / most likely / pessimistic man-days. Differences above the threshold are highlighted; the facilitator edits and saves the final table.',
+  how3: 'One deliverable at a time, everyone gives min / most likely / max man-days for the work their competence needs. Differences within a role above the threshold are highlighted; the moderator picks and corrects one estimate per role and saves the forecast.',
   code5: 'The code has 5 characters', groupN: n => 'Group ' + n,
   // facilitator
   facNeedT: 'Facilitator link needed', facNeedB: c => `This dashboard opens from the facilitator link of session ${c}.`, joinAsP: 'Join as participant', joinAsPT: 'Join this group as a participant in this tab',
@@ -250,22 +249,22 @@ en: {
   delivs: 'Deliverables', edit: 'Edit', dListMod: 'Click a deliverable to take the whole group there.', dListP: 'The moderator leads; you can look at other items too.',
   groupIsHere: 'group is here', nEst: n => `${n} estimate${n === 1 ? '' : 's'}`, prev: '◀ Previous', next: 'Next ▶',
   again: r => `↻ Estimate again (round ${r})`, againT: 'Keep this round’s numbers for reference and estimate again', delivOf: (i, n) => `Deliverable ${i} of ${n}`, roundL: r => 'round ' + r,
-  preview: 'preview', elsewhere: 'the group is on another deliverable', magicSize: 'Magic size', orderWarn: '⚠ Usually optimistic ≤ most likely ≤ pessimistic.',
-  yourEst: 'Your estimate', mdUnit: '· man-days (MD)', savedAt: s => 'saved ' + s, notGiven: 'not given yet', yourRole: 'Your role',
-  opt: 'Optimistic', ml: 'Most likely', pes: 'Pessimistic', expF: 'Expected (O+4M+P)/6', exp: 'Expected', prevRound: (o, m, p) => `Your previous round: ${o} / ${m} / ${p}`,
+  preview: 'preview', elsewhere: 'the group is on another deliverable', magicSize: 'Magic size', orderWarn: '⚠ Usually min ≤ most likely ≤ max.',
+  yourEst: 'Your estimate', mdUnit: '· man-days (MD)', savedAt: s => 'saved ' + s, notGiven: 'not given yet', yourRole: 'Competence (role)', compHint: 'Estimate how much work this deliverable needs from your competence: not necessarily your own share or your future work.',
+  opt: 'Min', ml: 'Most likely', pes: 'Max', prevRound: (o, m, p) => `Your previous round: ${o} / ${m} / ${p}`,
   hiddenEst: n => `🙈 Estimates are hidden until the moderator shows them. <b>${n}</b> submitted.`, thinking: 'thinking…', noEst: 'No estimates yet.',
-  role: 'Role', person: 'Person', range: 'Range', was: v => 'was ' + v,
-  legRed: p => `differs by more than ${p}% from another estimate of the same role`, legAmber: p => `range (pessimistic − optimistic) / most likely above ${p}%`,
-  estimates: 'Estimates', ofPeople: (n, m) => `${n} of ${m} people`, finalT: 'Final estimate per role', savedBy: (s, w) => `Saved ${s} by ${w}`, notSaved: 'Not saved yet', unsaved: 'unsaved changes',
-  finalHelp: (v, p) => `Starts from the average per role${v ? '' : ' (shown once estimates are visible)'}. Edit after the discussion and save. Red = differs by more than ${p}% from that role's average estimate.`,
-  notePh: 'assumptions, risks…', note: 'Note', removeRow: 'Remove row', total: 'Total', addRole: '+ Role', resetAvg: 'Reset to averages', discard: 'Discard changes', saveFinal: 'Save final estimate',
-  finalWait: 'The facilitator or moderator saves the final numbers after the discussion.',
+  role: 'Role', person: 'Person', use: 'Use', useT: 'Use this estimate for the role in the forecast', was: v => 'was ' + v,
+  legRed: p => `estimates of the same role differ by more than ${p}%`,
+  estimates: 'Estimates', ofPeople: (n, m) => `${n} of ${m} people`, finalT: 'Forecast per role', savedBy: (s, w) => `Saved ${s} by ${w}`, notSaved: 'Not saved yet', unsaved: 'unsaved changes',
+  finalHelp: (v, p) => `One row per role, no averaging. A role with one estimate is filled in for you; where a role has several, click “Use” next to the one the group agrees on${v ? '' : ' (once estimates are visible)'}. Correct by hand if needed, then save. Red = the role's estimates differ by more than ${p}%.`,
+  notePh: 'assumptions, risks…', note: 'Note', removeRow: 'Remove row', total: 'Total', addRole: '+ Role', refill: 'Fill again from estimates', discard: 'Discard changes', saveFinal: 'Save forecast',
+  finalWait: 'The facilitator or moderator saves the forecast after the discussion.',
   againQ: r => `Start round ${r} for this deliverable? Current estimates are kept for reference and everyone estimates again, hidden.`,
   needRoleRow: 'Add at least one role', finalSaved: 'Final estimate saved', rolePrompt: 'Your role:',
   // summary
   sumT: n => 'Summary · ' + n, copyOutline: 'Copy impact map as text', csv: 'Download CSV', impactMap: 'Impact map', emptyMap: 'Empty.', delEst: 'Deliverables &amp; estimates',
-  deliverable: 'Deliverable', size: 'Size', expMD: 'Expected MD', rangeOP: 'Range (O – P)', draft: 'draft',
-  sumNote: 'Expected = (O + 4M + P) / 6 per role. Saved final estimates in black; averages of visible, not yet saved estimates in grey italics.',
+  deliverable: 'Deliverable', size: 'Size', notSavedS: 'forecast not saved yet',
+  sumNote: 'Saved forecasts: min / most likely / max man-days per role and their sums.',
   csvPath: 'Path', csvMagic: 'Magic size', csvTotal: 'Total', csvSaved: 'Final saved', yes: 'yes', no: 'no',
   roles: ['Developer', 'Mobile engineer', 'QA', 'Architect', 'Security'],
   caseText: `**Case: OKI — retaining savings and growing the customer base**
@@ -293,7 +292,7 @@ pl: {
   nGroups: 'Liczba grup', create: 'Utwórz nową sesję', yourSessions: 'Twoje sesje', openDash: 'Otwórz panel', how: 'Jak to działa',
   how1: 'Na podstawie case’u każda grupa ustala cel, aktorów, wpływ, jaki każdy aktor ma wywrzeć, i produkty, które go wspierają — razem, na jednej tablicy na żywo.',
   how2: 'Produkty są rozdawane losowo. Każdy w ciszy przypisuje swoim kartom rozmiar, a moderator odsłania tablicę. Runda 2: ukryte opinie „widzę to jako…”. Runda 3: uzgodnienie ostatecznych rozmiarów.',
-  how3: 'Po jednym produkcie: każda rola podaje osobodni w wariancie optymistycznym, najbardziej prawdopodobnym i pesymistycznym. Różnice powyżej progu są wyróżnione, a facylitator poprawia i zapisuje ostateczną tabelę.',
+  how3: 'Po jednym produkcie: każdy podaje min / najbardziej prawdopodobną / max liczbę osobodni pracy swojej kompetencji. Różnice w ramach roli powyżej progu są wyróżnione; moderator wybiera i poprawia jedną wycenę dla każdej roli i zapisuje prognozę.',
   code5: 'Kod ma 5 znaków', groupN: n => 'Grupa ' + n,
   facNeedT: 'Potrzebny link facylitatora', facNeedB: c => `Ten panel otwiera się z linku facylitatora sesji ${c}.`, joinAsP: 'Dołącz jako uczestnik', joinAsPT: 'Dołącz do tej grupy jako uczestnik w tej karcie',
   facDash: 'Panel facylitatora', joinWith: 'Uczestnicy dołączają kodem lub linkiem', copyLink: 'Kopiuj link', groups: 'Grupy', moveAll: 'Przenieś wszystkie grupy do', choose: '— wybierz —', addGroup: '+ Dodaj grupę', noGroups: 'Brak grup.',
@@ -344,21 +343,21 @@ pl: {
   delivs: 'Produkty', edit: 'Edytuj', dListMod: 'Kliknij produkt, aby przenieść tam całą grupę.', dListP: 'Prowadzi moderator; możesz też podejrzeć inne produkty.',
   groupIsHere: 'tu jest grupa', nEst: n => `estymaty: ${n}`, prev: '◀ Poprzedni', next: 'Następny ▶',
   again: r => `↻ Estymuj ponownie (runda ${r})`, againT: 'Zachowaj liczby z tej rundy do porównania i estymuj ponownie', delivOf: (i, n) => `Produkt ${i} z ${n}`, roundL: r => 'runda ' + r,
-  preview: 'podgląd', elsewhere: 'grupa jest przy innym produkcie', magicSize: 'Rozmiar Magic', orderWarn: '⚠ Zwykle: optymistyczna ≤ najbardziej prawdopodobna ≤ pesymistyczna.',
-  yourEst: 'Twoja estymata', mdUnit: '· osobodni (MD)', savedAt: s => 'zapisano ' + s, notGiven: 'jeszcze nie podano', yourRole: 'Twoja rola',
-  opt: 'Optymistyczna', ml: 'Najbardziej prawdopodobna', pes: 'Pesymistyczna', expF: 'Oczekiwana (O+4M+P)/6', exp: 'Oczekiwana', prevRound: (o, m, p) => `Twoja poprzednia runda: ${o} / ${m} / ${p}`,
+  preview: 'podgląd', elsewhere: 'grupa jest przy innym produkcie', magicSize: 'Rozmiar Magic', orderWarn: '⚠ Zwykle: min ≤ najbardziej prawdopodobna ≤ max.',
+  yourEst: 'Twoja estymata', mdUnit: '· osobodni (MD)', savedAt: s => 'zapisano ' + s, notGiven: 'jeszcze nie podano', yourRole: 'Kompetencja (rola)', compHint: 'Oceń, ile pracy ten produkt wymaga od Twojej kompetencji: niekoniecznie Twój własny wkład czy Twoja przyszła praca.',
+  opt: 'Min', ml: 'Najbardziej prawdopodobna', pes: 'Max', prevRound: (o, m, p) => `Twoja poprzednia runda: ${o} / ${m} / ${p}`,
   hiddenEst: n => `🙈 Estymaty są ukryte, dopóki moderator ich nie pokaże. Przesłane: <b>${n}</b>.`, thinking: 'myśli…', noEst: 'Brak estymat.',
-  role: 'Rola', person: 'Osoba', range: 'Rozrzut', was: v => 'było ' + v,
-  legRed: p => `różni się o ponad ${p}% od innej estymaty tej samej roli`, legAmber: p => `rozrzut (pesymistyczna − optymistyczna) / najbardziej prawdopodobna powyżej ${p}%`,
-  estimates: 'Estymaty', ofPeople: (n, m) => `${n} z ${m} osób`, finalT: 'Ostateczna estymata dla ról', savedBy: (s, w) => `Zapisano ${s}, ${w}`, notSaved: 'Jeszcze nie zapisano', unsaved: 'niezapisane zmiany',
-  finalHelp: (v, p) => `Na start średnia dla każdej roli${v ? '' : ' (pojawi się, gdy estymaty będą widoczne)'}. Popraw po dyskusji i zapisz. Na czerwono: różnica ponad ${p}% od średniej estymaty tej roli.`,
-  notePh: 'założenia, ryzyka…', note: 'Uwagi', removeRow: 'Usuń wiersz', total: 'Suma', addRole: '+ Rola', resetAvg: 'Przywróć średnie', discard: 'Odrzuć zmiany', saveFinal: 'Zapisz ostateczną estymatę',
-  finalWait: 'Facylitator lub moderator zapisuje ostateczne liczby po dyskusji.',
+  role: 'Rola', person: 'Osoba', use: 'Przyjmij', useT: 'Przyjmij tę wycenę dla roli w prognozie', was: v => 'było ' + v,
+  legRed: p => `wyceny tej samej roli różnią się o ponad ${p}%`,
+  estimates: 'Estymaty', ofPeople: (n, m) => `${n} z ${m} osób`, finalT: 'Prognoza dla ról', savedBy: (s, w) => `Zapisano ${s}, ${w}`, notSaved: 'Jeszcze nie zapisano', unsaved: 'niezapisane zmiany',
+  finalHelp: (v, p) => `Jeden wiersz na rolę, bez uśredniania. Rola z jedną wyceną wypełnia się sama; gdy wycen w roli jest kilka, kliknij „Przyjmij” przy tej, którą grupa uzgodniła${v ? '' : ' (gdy estymaty będą widoczne)'}. W razie potrzeby popraw ręcznie i zapisz. Na czerwono: wyceny tej roli różnią się o ponad ${p}%.`,
+  notePh: 'założenia, ryzyka…', note: 'Uwagi', removeRow: 'Usuń wiersz', total: 'Suma', addRole: '+ Rola', refill: 'Wypełnij ponownie z wycen', discard: 'Odrzuć zmiany', saveFinal: 'Zapisz prognozę',
+  finalWait: 'Facylitator lub moderator zapisuje prognozę po dyskusji.',
   againQ: r => `Rozpocząć rundę ${r} dla tego produktu? Obecne estymaty zostaną zachowane do porównania, a wszyscy estymują ponownie, w ukryciu.`,
   needRoleRow: 'Dodaj co najmniej jedną rolę', finalSaved: 'Zapisano ostateczną estymatę', rolePrompt: 'Twoja rola:',
   sumT: n => 'Podsumowanie · ' + n, copyOutline: 'Kopiuj mapę wpływu jako tekst', csv: 'Pobierz CSV', impactMap: 'Mapa wpływu', emptyMap: 'Pusta.', delEst: 'Produkty i estymaty',
-  deliverable: 'Produkt', size: 'Rozmiar', expMD: 'Oczekiwane MD', rangeOP: 'Zakres (O – P)', draft: 'roboczo',
-  sumNote: 'Oczekiwana = (O + 4M + P) / 6 dla każdej roli. Zapisane ostateczne estymaty na czarno; średnie z widocznych, jeszcze niezapisanych estymat szarą kursywą.',
+  deliverable: 'Produkt', size: 'Rozmiar', notSavedS: 'prognoza jeszcze niezapisana',
+  sumNote: 'Zapisane prognozy: min / najbardziej prawdopodobna / max liczba osobodni dla każdej roli i ich sumy.',
   csvPath: 'Ścieżka', csvMagic: 'Rozmiar Magic', csvTotal: 'Suma', csvSaved: 'Zapisane', yes: 'tak', no: 'nie',
   roles: ['Programista', 'Inżynier mobile', 'Tester (QA)', 'Architekt', 'Bezpieczeństwo'],
   caseText: `**Case: OKI — zatrzymanie oszczędności i wzrost bazy klientów**
@@ -404,7 +403,8 @@ const initials = name => (name || '?').trim().split(/\s+/).map(w => w[0]).join('
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 const clone = v => v == null ? v : JSON.parse(JSON.stringify(v));
-const pert = r => r && r.o != null && r.m != null && r.p != null ? (r.o + 4 * r.m + r.p) / 6 : (r ? r.m ?? null : null);
+const omp = r => r ? `${fmt(r.o)} / ${fmt(r.m)} / ${fmt(r.p)}` : '–';
+const rowsSum = rows => { const l = arr(rows).filter(r => r); return { o: sum(l.map(r => num(r.o))), m: sum(l.map(r => num(r.m))), p: sum(l.map(r => num(r.p))) }; };
 const timeStr = ts => ts ? new Date(ts).toLocaleString(LANG === 'pl' ? 'pl-PL' : 'en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(el._h); el._h = setTimeout(() => el.classList.remove('on'), 2200); }
 function openModal(html, kind) { App.modalKind = kind || 'x'; $('#modalBody').innerHTML = html; $('#modal').classList.add('on'); }
@@ -593,7 +593,8 @@ function openFac(code, key) {
 function groupStats(g) {
   const nodes = validNodes(g), ds = delivs(g), D = g.delphi || {}, M = g.magic || {};
   const saved = ds.filter(d => D.final && D.final[d]);
-  const total = sum(saved.map(d => sum(arr(D.final[d].rows).map(r => pert({ o: num(r.o), m: num(r.m), p: num(r.p) })))));
+  const tots = saved.map(d => rowsSum(D.final[d].rows));
+  const total = saved.length ? { o: sum(tots.map(x => x.o)), m: sum(tots.map(x => x.m)), p: sum(tots.map(x => x.p)) } : null;
   return { notes: Object.keys(nodes).length, delivs: ds.length, magic: M.round || 1, sized: ds.filter(d => magicSize(g, d)).length, saved: saved.length, total };
 }
 function renderFac() {
@@ -633,7 +634,7 @@ function groupsTable() {
       <td><select data-chg="gstage" data-gid="${gid}" style="width:auto">${mods.map(m => `<option value="${m}" ${g.stage === m ? 'selected' : ''}>${modName(m)}</option>`).join('')}</select></td>
       <td><select data-chg="gmod" data-gid="${gid}" style="width:auto"><option value="">—</option>${ppl.map(([pid, p]) => `<option value="${pid}" ${g.moderator === pid ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select></td>
       <td class="small muted">${t('progress', st)}</td>
-      <td class="num"><b>${st.total != null ? fmt(st.total) + ' MD' : '–'}</b></td>
+      <td class="num"><b>${st.total ? omp(st.total) + ' MD' : '–'}</b></td>
       <td style="white-space:nowrap"><button class="btn sm ghost" data-act="copy" data-text="${esc(groupUrl(App.code, gid))}">${t('copyLink')}</button> <a class="btn sm" href="#/g/${esc(App.code)}/${gid}" target="_blank" rel="noopener">${t('open')}</a> <button class="btn sm ghost" data-act="delg" data-gid="${gid}" title="${t('delGroupT')}">×</button></td></tr>`;
   }).join('') + '</table>';
 }
@@ -1047,7 +1048,6 @@ function diffFlags(list, th) {
     return f;
   });
 }
-const spreadOf = r => { const o = num(r.o), m = num(r.m), p = num(r.p); return o != null && p != null && m ? (p - o) / m : null; };
 function roleOrder(list) { const base = rolesOf(); return [...base.filter(r => list.includes(r)), ...list.filter(r => !base.includes(r)).sort()]; }
 function estimatesByRole(d) {
   const D = grp().delphi || {}, est = (D.est && D.est[d]) || {}, by = {};
@@ -1058,7 +1058,7 @@ function fromEstimates(d, showValues) {
   const by = estimatesByRole(d);
   if (!showValues) return roleOrder(Object.keys(by)).map(role => ({ role, o: '', m: '', p: '', note: '' }));
   return roleOrder(Object.keys(by)).map(role => {
-    const l = by[role], a = k => { const v = avg(l.map(e => num(e[k]))); return v == null ? '' : Math.round(v * 10) / 10; };
+    const l = by[role], a = k => { const v = l.map(e => num(e[k])); return v[0] != null && v.every(x => x === v[0]) ? v[0] : ''; };
     return { role, o: a('o'), m: a('m'), p: a('p'), note: '' };
   });
 }
@@ -1081,11 +1081,10 @@ function renderDelphi() {
   const prev = (D.hist && D.hist[d] && D.hist[d]['r' + (round - 1)]) || {};
   const fin = D.final && D.final[d];
   const msz = magicSize(g, d);
-  const P = r => pert({ o: num(r.o), m: num(r.m), p: num(r.p) });
 
   const list = `<div class="card" style="padding:12px"><div class="row between"><h3 style="margin:0">${t('delivs')}</h3>${mod ? `<button class="btn sm ghost" data-act="items">${t('edit')}</button>` : ''}</div><p class="small muted" style="margin:4px 0 10px">${mod ? t('dListMod') : t('dListP')}</p>
-    ${items.map((id, i) => { const ne = Object.keys((D.est && D.est[id]) || {}).length, f = D.final && D.final[id]; const tot = f ? sum(arr(f.rows).map(P)) : null; const ms = magicSize(g, id);
-      return `<div class="ditem ${id === d ? 'on' : ''}" data-act="dview" data-d="${id}"><b>${i + 1}.</b> ${esc(nodes[id].text || t('empty'))}<div class="dm">${ms ? `<span class="sizeb">${esc(ms)}</span>` : ''}${id === cur ? `<span class="tag c">${t('groupIsHere')}</span>` : ''}<span>${t('nEst', ne)}</span>${f ? `<span class="tag g">✓ ${fmt(tot)} MD</span>` : ''}</div></div>`; }).join('')}</div>`;
+    ${items.map((id, i) => { const ne = Object.keys((D.est && D.est[id]) || {}).length, f = D.final && D.final[id]; const tot = f ? rowsSum(f.rows) : null; const ms = magicSize(g, id);
+      return `<div class="ditem ${id === d ? 'on' : ''}" data-act="dview" data-d="${id}"><b>${i + 1}.</b> ${esc(nodes[id].text || t('empty'))}<div class="dm">${ms ? `<span class="sizeb">${esc(ms)}</span>` : ''}${id === cur ? `<span class="tag c">${t('groupIsHere')}</span>` : ''}<span>${t('nEst', ne)}</span>${f ? `<span class="tag g">✓ ${omp(tot)} MD</span>` : ''}</div></div>`; }).join('')}</div>`;
 
   const ctl = mod ? `<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-act="dnav" data-dir="-1" ${idx <= 0 ? 'disabled' : ''}>${t('prev')}</button><button class="btn sm ghost" data-act="dnav" data-dir="1" ${idx >= items.length - 1 ? 'disabled' : ''}>${t('next')}</button>
       <button class="btn sm ${D.vis && D.vis[d] ? 'ghost' : 'y'}" data-act="dvis">${D.vis && D.vis[d] ? t('hideEst') : t('showEst')}</button>
@@ -1100,12 +1099,12 @@ function renderDelphi() {
     const warn = o != null && m != null && p != null && !(o <= m && m <= p) ? `<div class="warn">${t('orderWarn')}</div>` : '';
     const pv = prev[pid];
     mine = `<div class="card"><div class="row between"><h3 style="margin:0">${t('yourEst')} <span class="small muted">${t('mdUnit')}</span></h3><span class="small muted">${e.at ? t('savedAt', timeStr(e.at)) : t('notGiven')}</span></div>
+      <p class="small muted" style="margin:6px 0 0">${t('compHint')}</p>
       <div class="row est" style="margin-top:6px">
         <div><label class="f">${t('yourRole')}</label><select id="drole" data-chg="drole" style="min-width:160px">${roles.map(x => `<option ${x === myRole ? 'selected' : ''}>${esc(x)}</option>`).join('')}<option value="__other">${t('other')}</option></select></div>
         <div><label class="f">${t('opt')}</label><input id="eo" data-inp="dest" inputmode="decimal" autocomplete="off" value="${esc(e.o ?? '')}"></div>
         <div><label class="f">${t('ml')}</label><input id="em" data-inp="dest" inputmode="decimal" autocomplete="off" value="${esc(e.m ?? '')}"></div>
         <div><label class="f">${t('pes')}</label><input id="ep" data-inp="dest" inputmode="decimal" autocomplete="off" value="${esc(e.p ?? '')}"></div>
-        <div><label class="f">${t('expF')}</label><div class="kv">${fmt(pert({ o, m, p }))}</div></div>
       </div>${warn}${pv ? `<div class="small muted" style="margin-top:6px">${t('prevRound', fmt(num(pv.o)), fmt(num(pv.m)), fmt(num(pv.p)))}</div>` : ''}</div>`;
   }
 
@@ -1123,35 +1122,34 @@ function renderDelphi() {
     roleList.forEach(role => {
       const l = by[role], flags = diffFlags(l, th);
       l.forEach((e, i) => {
-        const sp = spreadOf(e), pv = prev[e.pid], f = flags[i];
+        const pv = prev[e.pid], f = flags[i];
         const cell = k => `<td class="num ${f[k] ? 'hl' : ''}">${fmt(num(e[k]))}${pv ? `<span class="prev">${t('was', fmt(num(pv[k])))}</span>` : ''}</td>`;
-        rows += `<tr>${i === 0 ? `<td rowspan="${l.length}"><b>${esc(role)}</b></td>` : ''}<td>${esc(nameOf(e.pid) !== '—' ? nameOf(e.pid) : e.name || '')}</td>${cell('o')}${cell('m')}${cell('p')}<td class="num"><b>${fmt(P(e))}</b></td><td class="num ${sp != null && sp > th ? 'wide' : ''}">${pct(sp)}</td></tr>`;
+        rows += `<tr>${i === 0 ? `<td rowspan="${l.length}"><b>${esc(role)}</b></td>` : ''}<td>${esc(nameOf(e.pid) !== '—' ? nameOf(e.pid) : e.name || '')}</td>${cell('o')}${cell('m')}${cell('p')}${mod ? `<td><button class="btn sm ghost" data-act="dpick" data-pid="${e.pid}" title="${esc(t('useT'))}">${t('use')}</button></td>` : ''}</tr>`;
       });
     });
-    table = `<table><tr><th>${t('role')}</th><th>${t('person')}</th><th class="num">${t('opt')}</th><th class="num">${t('ml')}</th><th class="num">${t('pes')}</th><th class="num">${t('exp')}</th><th class="num" title="(P − O) / M">${t('range')}</th></tr>${rows}</table>
-      <div class="legend"><span><i style="background:#fde2e3"></i>${t('legRed', thP)}</span><span><i style="background:#fff3cd"></i>${t('legAmber', thP)}</span></div>`;
+    table = `<table><tr><th>${t('role')}</th><th>${t('person')}</th><th class="num">${t('opt')}</th><th class="num">${t('ml')}</th><th class="num">${t('pes')}</th>${mod ? '<th></th>' : ''}</tr>${rows}</table>
+      <div class="legend"><span><i style="background:#fde2e3"></i>${t('legRed', thP)}</span></div>`;
   }
   const estCard = `<div class="card"><div class="row between"><h3 style="margin:0">${t('estimates')}</h3><span class="small muted">${t('ofPeople', nEst, ppl.length)}</span></div><div style="margin-top:10px;overflow-x:auto">${table}</div></div>`;
 
   const rows = finalDraft(d, vis);
   const totals = ['o', 'm', 'p'].map(k => sum(rows.map(r => num(r[k]))));
-  const totE = sum(rows.map(P));
-  const roleAvg = role => { const l = by[role]; if (!l || !vis) return null; return { o: avg(l.map(e => num(e.o))), m: avg(l.map(e => num(e.m))), p: avg(l.map(e => num(e.p))) }; };
+  const roleFlag = {};
+  if (vis) Object.entries(by).forEach(([role, l]) => { const f = {}; diffFlags(l, th).forEach(x => Object.assign(f, x)); roleFlag[role] = f; });
   let fbody;
   if (mod) {
     fbody = rows.map((r, i) => {
-      const ra = roleAvg(r.role);
-      const fl = k => ra && ra[k] != null && num(r[k]) != null && Math.min(ra[k], num(r[k])) > 0 && Math.max(ra[k], num(r[k])) / Math.min(ra[k], num(r[k])) - 1 > th;
-      return `<tr><td><input id="fv-${i}-role" data-inp="fin" data-i="${i}" data-k="role" value="${esc(r.role)}" style="min-width:130px"></td>${['o', 'm', 'p'].map(k => `<td class="${fl(k) ? 'hl' : ''}"><input id="fv-${i}-${k}" data-inp="fin" data-i="${i}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(r[k])}"></td>`).join('')}<td class="num"><b>${fmt(P(r))}</b></td><td><input id="fv-${i}-note" data-inp="fin" data-i="${i}" data-k="note" value="${esc(r.note)}" placeholder="${esc(t('notePh'))}"></td><td><button class="btn sm ghost" data-act="ddelrow" data-i="${i}" title="${esc(t('removeRow'))}">×</button></td></tr>`;
+      const fl = k => !!(roleFlag[r.role] && roleFlag[r.role][k]);
+      return `<tr><td><input id="fv-${i}-role" data-inp="fin" data-i="${i}" data-k="role" value="${esc(r.role)}" style="min-width:130px"></td>${['o', 'm', 'p'].map(k => `<td class="${fl(k) ? 'hl' : ''}"><input id="fv-${i}-${k}" data-inp="fin" data-i="${i}" data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(r[k])}"></td>`).join('')}<td><input id="fv-${i}-note" data-inp="fin" data-i="${i}" data-k="note" value="${esc(r.note)}" placeholder="${esc(t('notePh'))}"></td><td><button class="btn sm ghost" data-act="ddelrow" data-i="${i}" title="${esc(t('removeRow'))}">×</button></td></tr>`;
     }).join('');
   } else {
-    fbody = fin ? rows.map(r => `<tr><td><b>${esc(r.role)}</b></td>${['o', 'm', 'p'].map(k => `<td class="num">${fmt(num(r[k]))}</td>`).join('')}<td class="num"><b>${fmt(P(r))}</b></td><td class="small">${esc(r.note)}</td></tr>`).join('') : '';
+    fbody = fin ? rows.map(r => `<tr><td><b>${esc(r.role)}</b></td>${['o', 'm', 'p'].map(k => `<td class="num">${fmt(num(r[k]))}</td>`).join('')}<td class="small">${esc(r.note)}</td></tr>`).join('') : '';
   }
   const finCard = (mod || fin) ? `<div class="card"><div class="row between"><h3 style="margin:0">${t('finalT')}</h3><span class="small muted">${fin ? t('savedBy', timeStr(fin.at), esc(fin.by || '')) : t('notSaved')}${App.drafts[d] ? ` · <b style="color:#9a6b00">${t('unsaved')}</b>` : ''}</span></div>
       ${mod ? `<p class="small muted" style="margin:6px 0">${t('finalHelp', vis, thP)}</p>` : ''}
-      <div style="overflow-x:auto"><table class="ftab"><tr><th>${t('role')}</th><th class="num">${t('opt')}</th><th class="num">${t('ml')}</th><th class="num">${t('pes')}</th><th class="num">${t('exp')}</th><th>${t('note')}</th>${mod ? '<th></th>' : ''}</tr>${fbody}
-      <tr class="tot"><td>${t('total')}</td>${totals.map(x => `<td class="num">${fmt(x)}</td>`).join('')}<td class="num">${fmt(totE)} MD</td><td colspan="${mod ? 2 : 1}"></td></tr></table></div>
-      ${mod ? `<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-act="daddrow">${t('addRole')}</button><button class="btn sm ghost" data-act="dfill" ${vis ? '' : 'disabled'}>${t('resetAvg')}</button>${App.drafts[d] ? `<button class="btn sm ghost" data-act="dundo">${t('discard')}</button>` : ''}<button class="btn sm y" data-act="dsave">${t('saveFinal')}</button></div>` : ''}</div>`
+      <div style="overflow-x:auto"><table class="ftab"><tr><th>${t('role')}</th><th class="num">${t('opt')}</th><th class="num">${t('ml')}</th><th class="num">${t('pes')}</th><th>${t('note')}</th>${mod ? '<th></th>' : ''}</tr>${fbody}
+      <tr class="tot"><td>${t('total')}</td>${totals.map(x => `<td class="num">${fmt(x)}</td>`).join('')}<td colspan="${mod ? 2 : 1}"></td></tr></table></div>
+      ${mod ? `<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-act="daddrow">${t('addRole')}</button><button class="btn sm ghost" data-act="dfill" ${vis ? '' : 'disabled'}>${t('refill')}</button>${App.drafts[d] ? `<button class="btn sm ghost" data-act="dundo">${t('discard')}</button>` : ''}<button class="btn sm y" data-act="dsave">${t('saveFinal')}</button></div>` : ''}</div>`
     : `<div class="card"><h3>${t('finalT')}</h3><p class="muted small">${t('finalWait')}</p></div>`;
 
   keepFocus(() => { c.innerHTML = `<div class="dgrid"><div>${list}</div><div>${head}${mine}${estCard}${finCard}</div></div>`; });
@@ -1168,42 +1166,50 @@ function saveMyEstimate() {
    SUMMARY
    ===================================================================== */
 function summaryData() {
-  const g = grp(), nodes = validNodes(g), items = delivs(g), D = g.delphi || {}, M = g.magic || {}, fac = isFac() && !me();
-  const roleSet = new Set();
+  const g = grp(), nodes = validNodes(g), items = delivs(g), D = g.delphi || {};
   const rows = items.map(d => {
     const fin = D.final && D.final[d];
-    let per, saved = false;
-    if (fin && fin.rows) { saved = true; per = arr(fin.rows).filter(r => r && r.role).map(r => ({ role: r.role, o: num(r.o), m: num(r.m), p: num(r.p) })); }
-    else if ((D.vis && D.vis[d]) || fac) { const by = estimatesByRole(d); per = Object.entries(by).map(([role, l]) => ({ role, o: avg(l.map(e => num(e.o))), m: avg(l.map(e => num(e.m))), p: avg(l.map(e => num(e.p))) })); }
-    else per = [];
-    per.forEach(r => roleSet.add(r.role));
-    return { d, text: nodes[d].text || '', path: pathOf(d, nodes), size: magicSize(g, d) || '', saved, per,
-      tot: { o: sum(per.map(r => r.o)), m: sum(per.map(r => r.m)), p: sum(per.map(r => r.p)), e: sum(per.map(r => pert(r))) } };
+    const per = fin && fin.rows ? roleOrderRows(arr(fin.rows).filter(r => r && r.role).map(r => ({ role: r.role, o: num(r.o), m: num(r.m), p: num(r.p), note: r.note || '' }))) : [];
+    return { d, text: nodes[d].text || '', path: pathOf(d, nodes), size: magicSize(g, d) || '', saved: !!(fin && fin.rows), per, tot: rowsSum(per) };
   });
-  return { rows, roles: roleOrder([...roleSet]) };
+  return { rows };
 }
+function roleOrderRows(per) { const order = roleOrder(per.map(r => r.role)); return per.slice().sort((a, b) => order.indexOf(a.role) - order.indexOf(b.role)); }
 function renderSummary() {
   const c = $('#content'), g = grp(), nodes = validNodes(g), { kids, roots } = tree(nodes), mods = modulesOf();
   const li = id => `<li><span class="k">${lvLabel(nodes[id].type)}</span>${esc(nodes[id].text || t('empty'))}${kids[id] ? `<ul>${kids[id].map(li).join('')}</ul>` : ''}</li>`;
-  const { rows, roles } = summaryData();
-  const grand = { o: sum(rows.map(r => r.tot.o)), m: sum(rows.map(r => r.tot.m)), p: sum(rows.map(r => r.tot.p)), e: sum(rows.map(r => r.tot.e)) };
-  const roleTot = role => sum(rows.map(r => { const x = r.per.find(p => p.role === role); return x ? pert(x) : null; }));
-  const hasMagic = mods.includes('magic');
+  const { rows } = summaryData();
+  const saved = rows.filter(r => r.saved);
+  const grand = { o: sum(saved.map(r => r.tot.o)), m: sum(saved.map(r => r.tot.m)), p: sum(saved.map(r => r.tot.p)) };
+  const hasMagic = mods.includes('magic'), lead = hasMagic ? 4 : 3;
+  const nums = x => `<td class="num">${fmt(x.o)}</td><td class="num">${fmt(x.m)}</td><td class="num">${fmt(x.p)}</td>`;
+  let body = '';
+  rows.forEach((r, i) => {
+    const n = Math.max(1, r.per.length) + (r.per.length > 1 ? 1 : 0);
+    const first = `<td rowspan="${n}">${i + 1}</td><td rowspan="${n}"><b>${esc(r.text)}</b>${r.path ? `<div class="small muted">${esc(r.path)}</div>` : ''}</td>${hasMagic ? `<td rowspan="${n}">${r.size ? `<span class="sizeb">${esc(r.size)}</span>` : '–'}</td>` : ''}`;
+    if (!r.per.length) { body += `<tr>${first}<td colspan="4" class="small muted">${t('notSavedS')}</td></tr>`; return; }
+    r.per.forEach((x, k) => { body += `<tr>${k === 0 ? first : ''}<td>${esc(x.role)}${x.note ? `<div class="small muted">${esc(x.note)}</div>` : ''}</td>${nums(x)}</tr>`; });
+    if (r.per.length > 1) body += `<tr><td class="small"><b>${t('total')}</b></td>${nums(r.tot).replace(/<td class="num">/g, '<td class="num"><b>').replace(/<\/td>/g, '</b></td>')}</tr>`;
+  });
   let html = `<div class="card"><div class="row between"><h2 style="margin:0">${t('sumT', esc(g.name))}</h2><div class="row"><button class="btn sm ghost" data-act="copyoutline">${t('copyOutline')}</button><button class="btn sm y" data-act="csv">${t('csv')}</button></div></div></div>`;
   if (mods.includes('impact')) html += `<div class="card"><h3>${t('impactMap')}</h3><div class="tree">${roots.length ? `<ul>${roots.map(li).join('')}</ul>` : `<p class="muted">${t('emptyMap')}</p>`}</div></div>`;
-  html += `<div class="card"><h3>${t('delEst')}</h3><div style="overflow-x:auto"><table><tr><th>#</th><th>${t('deliverable')}</th>${hasMagic ? `<th>${t('size')}</th>` : ''}${roles.map(r => `<th class="num">${esc(r)}</th>`).join('')}<th class="num">${t('expMD')}</th><th class="num">${t('rangeOP')}</th></tr>
-    ${rows.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.text)}</b>${r.path ? `<div class="small muted">${esc(r.path)}</div>` : ''}</td>${hasMagic ? `<td>${r.size ? `<span class="sizeb">${esc(r.size)}</span>` : '–'}</td>` : ''}${roles.map(role => { const x = r.per.find(p => p.role === role); return `<td class="num" ${r.saved ? '' : 'style="font-style:italic;color:var(--muted)"'}>${x ? fmt(pert(x)) : ''}</td>`; }).join('')}<td class="num"><b>${fmt(r.tot.e)}</b>${r.per.length && !r.saved ? ` <span class="small muted">${t('draft')}</span>` : ''}</td><td class="num small">${r.tot.o != null ? fmt(r.tot.o) + ' – ' + fmt(r.tot.p) : ''}</td></tr>`).join('')}
-    <tr class="tot"><td></td><td>${t('total')}</td>${hasMagic ? '<td></td>' : ''}${roles.map(role => `<td class="num">${fmt(roleTot(role))}</td>`).join('')}<td class="num">${fmt(grand.e)}</td><td class="num">${grand.o != null ? fmt(grand.o) + ' – ' + fmt(grand.p) : ''}</td></tr></table></div>
+  html += `<div class="card"><h3>${t('delEst')}</h3><div style="overflow-x:auto"><table><tr><th>#</th><th>${t('deliverable')}</th>${hasMagic ? `<th>${t('size')}</th>` : ''}<th>${t('role')}</th><th class="num">${t('opt')}</th><th class="num">${t('ml')}</th><th class="num">${t('pes')}</th></tr>
+    ${body}
+    <tr class="tot"><td colspan="${lead}">${t('total')} (MD)</td>${nums(grand)}</tr></table></div>
     <p class="small muted">${t('sumNote')}</p></div>`;
   c.innerHTML = html;
 }
 function downloadCSV() {
-  const g = grp(), { rows, roles } = summaryData();
+  const g = grp(), { rows } = summaryData();
   const q = v => { const s = v == null ? '' : String(v); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const n = v => v == null ? '' : String(Math.round(v * 10) / 10);
-  const head = ['#', t('deliverable'), t('csvPath'), t('csvMagic'), ...roles.flatMap(r => [`${r} O`, `${r} M`, `${r} P`, `${r} ${t('exp')}`]), `${t('csvTotal')} O`, `${t('csvTotal')} M`, `${t('csvTotal')} P`, `${t('csvTotal')} ${t('exp')}`, t('csvSaved')];
-  const lines = [head.map(q).join(',')];
-  rows.forEach((r, i) => lines.push([i + 1, r.text, r.path, r.size, ...roles.flatMap(role => { const x = r.per.find(p => p.role === role); return x ? [n(x.o), n(x.m), n(x.p), n(pert(x))] : ['', '', '', '']; }), n(r.tot.o), n(r.tot.m), n(r.tot.p), n(r.tot.e), r.saved ? t('yes') : t('no')].map(q).join(',')));
+  const lines = [['#', t('deliverable'), t('csvPath'), t('csvMagic'), t('role'), t('opt'), t('ml'), t('pes'), t('note')].map(q).join(',')];
+  rows.forEach((r, i) => {
+    const base = [i + 1, r.text, r.path, r.size];
+    if (!r.per.length) lines.push([...base, '', '', '', '', t('notSavedS')].map(q).join(','));
+    r.per.forEach(x => lines.push([...base, x.role, n(x.o), n(x.m), n(x.p), x.note].map(q).join(',')));
+    if (r.per.length > 1) lines.push([...base, t('csvTotal'), n(r.tot.o), n(r.tot.m), n(r.tot.p), ''].map(q).join(','));
+  });
   const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `scope-lab-${App.code}-${(g.name || App.gid).replace(/[^\wÀ-ſ]+/g, '-')}.csv`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -1288,6 +1294,13 @@ const ACT = {
     DB.update(GP('delphi'), { [`hist/${d}/r${r}`]: (D.est && D.est[d]) || null, [`est/${d}`]: null, [`vis/${d}`]: false, [`round/${d}`]: r + 1 });
   },
   dfill() { App.drafts[App.curD] = fromEstimates(App.curD, true); renderTab(); },
+  dpick(el) {
+    const d = App.curD, D = grp().delphi || {}, e = D.est && D.est[d] && D.est[d][el.dataset.pid]; if (!e) return;
+    const rows = App.drafts[d] = clone(finalDraft(d, !!(D.vis && D.vis[d])));
+    const r = rows.find(x => x.role === e.role), v = { o: e.o ?? '', m: e.m ?? '', p: e.p ?? '' };
+    if (r) Object.assign(r, v); else rows.push({ role: e.role, ...v, note: '' });
+    renderTab();
+  },
   dundo() { delete App.drafts[App.curD]; renderTab(); },
   daddrow() { const d = App.curD, D = grp().delphi || {}; const rows = App.drafts[d] = clone(finalDraft(d, !!(D.vis && D.vis[d]))); rows.push({ role: '', o: '', m: '', p: '', note: '' }); renderTab(); setTimeout(() => { const x = $(`#fv-${rows.length - 1}-role`); if (x) x.focus(); }, 0); },
   ddelrow(el) { const d = App.curD, D = grp().delphi || {}; const rows = App.drafts[d] = clone(finalDraft(d, !!(D.vis && D.vis[d]))); rows.splice(+el.dataset.i, 1); renderTab(); },
