@@ -125,8 +125,6 @@ details.case summary{cursor:pointer;font-weight:600;font-size:13px}
 .op b{background:var(--navy);color:var(--yellow);border-radius:4px;padding:0 5px;margin-right:4px}
 .tray{display:flex;flex-wrap:wrap;gap:8px;min-height:80px;background:var(--paleY);border:2px dashed #e9d64b;border-radius:12px;padding:8px;margin-bottom:14px}
 .tray .mcard{width:220px;margin:0}
-.load{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.load span{background:var(--bg);border-radius:8px;padding:5px 10px;font-size:12px}
 .szpick .btn{min-width:52px;justify-content:center}
 /* delphi */
 .dgrid{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
@@ -193,7 +191,7 @@ en: {
   f_full: 'Full flow: Impact Mapping → Magic Estimation → Wide-band Delphi', f_impact: 'Impact Mapping only', f_magic: 'Magic Estimation only', f_delphi: 'Wide-band Delphi only', f_md: 'Magic Estimation → Wide-band Delphi', f_im: 'Impact Mapping → Magic Estimation',
   nGroups: 'Number of groups', create: 'Create new session', yourSessions: 'Your sessions', openDash: 'Open dashboard', how: 'How it works',
   how1: 'From the case, each group agrees the goal, the actors, the impact each actor needs to make, and the deliverables that support it — together on one live board.',
-  how2: 'Deliverables are dealt randomly. Everyone sizes their cards in silence; the moderator reveals the board. Round 2: hidden "I see it as…" opinions. Round 3: agree final sizes and who takes each item.',
+  how2: 'Deliverables are dealt randomly. Everyone sizes their cards in silence; the moderator reveals the board. Round 2: hidden "I see it as…" opinions. Round 3: agree the final sizes.',
   how3: 'One deliverable at a time, each role gives optimistic / most likely / pessimistic man-days. Differences above the threshold are highlighted; the facilitator edits and saves the final table.',
   code5: 'The code has 5 characters', groupN: n => 'Group ' + n,
   // facilitator
@@ -231,23 +229,22 @@ en: {
   delivsN: n => `Deliverables (${n})`, close: 'Close', itemsHelp: 'Deliverables come from the impact map. Add items here when you estimate without one, or when you find a missing piece.',
   newItem: 'New deliverable', addBtn: 'Add', noDelivs: 'No deliverables yet.', delItemQ: 'Delete this deliverable and its estimates?',
   // magic
-  mr1: 'Silent sorting', mr2: 'Challenge', mr3: 'Agree & distribute',
+  mr1: 'Silent sorting', mr2: 'Challenge', mr3: 'Agree',
   mr1d: 'Each person gets a random share of the deliverables. In silence, drag each of your cards into a size column (or pick a size on the card). Estimates stay hidden until the moderator shows them.',
   mr2d: 'Look at the revealed board. Where you see a card differently, add your opinion: "I see it as …, because …". Opinions stay hidden until the moderator shows them.',
-  mr3d: 'Talk through the cards with opinions, then agree the final size of every deliverable (drag cards between columns) and who takes each one.',
+  mr3d: 'Talk through the cards with opinions, then agree the final size of every deliverable (drag cards between columns).',
   hideEst: '🙈 Hide estimates', showEst: '👁 Show estimates', hideOp: '🙈 Hide opinions', showOp: '👁 Show opinions', roundN: n => 'Round ' + n,
-  deal: '🎲 Deal cards', suggest: 'Suggest distribution', finish: '🔒 Finish', unlock: '🔓 Unlock',
+  deal: '🎲 Deal cards', finish: '🔒 Finish', unlock: '🔓 Unlock',
   st1: (pl, tot, dealt, vis, hid) => `<b>${pl}</b> of ${tot} cards placed · ${dealt ? dealt + ' cards dealt' : 'cards not dealt yet'}${vis ? ' · 👁 estimates visible' : ` · 🙈 estimates hidden — you see only your own cards${hid ? ` (${hid} placed by others)` : ''}`}`,
   st2: (ops, vis) => `<b>${ops}</b> opinion${ops === 1 ? '' : 's'} so far · ${vis ? '👁 opinions visible' : '🙈 opinions hidden — you see only your own'}`,
-  st3: (sz, tot, own, lock) => `<b>${sz}</b> of ${tot} sized · <b>${own}</b> with an owner${lock ? ' · 🔒 finished' : ''}`,
+  st3: (sz, tot, lock) => `<b>${sz}</b> of ${tot} sized${lock ? ' · 🔒 finished' : ''}`,
   noDelivsT: 'No deliverables yet', noDelivsB: (imp, mod) => `${imp ? 'Add deliverables on the Impact Mapping board first' : 'The moderator adds the deliverables to estimate'}${mod ? ', or add them here.' : '.'}`, addDelivs: 'Add deliverables',
   yourCards: n => `Your cards (${n})`, allPlaced: 'All your cards are placed ✔ — you can still move them between columns.', waitDeal: 'Waiting for the moderator to deal the cards.',
-  notPlaced: 'Not placed', notSized: 'Not sized', sizeOpt: 'size…', ownerOpt: 'owner…', dealtTo: n => 'Dealt to ' + n, you: 'you',
+  notPlaced: 'Not placed', notSized: 'Not sized', sizeOpt: 'size…', dealtTo: n => 'Dealt to ' + n, you: 'you',
   hiddenOps: n => `🔒 ${n} hidden opinion${n > 1 ? 's' : ''}`, editView: 'Edit my view', seeAs: 'I see it as…',
-  loadLine: (nm, n, b) => `<b>${nm}</b> · ${n} item${n === 1 ? '' : 's'}${b ? ' · ' + b : ''}`,
   onlyOwn: 'You can place only your own cards in round 1.', nobodyYet: 'Nobody has joined this group yet.', noToDeal: 'No deliverables to deal.',
   dealUnQ: n => `Deal ${n} undealt card(s) to the people who have the fewest? (Choose Cancel to keep it as it is.)`, redealQ: 'Deal all cards again, randomly? Sizes already placed are kept.',
-  dealtToast: n => `Cards dealt to ${n} ${n === 1 ? 'person' : 'people'}`, replaceOwnersQ: 'Replace the current owners with a balanced suggestion?',
+  dealtToast: n => `Cards dealt to ${n} ${n === 1 ? 'person' : 'people'}`,
   howSee: 'How do you see it?', r1est: 'Round 1 estimate:', why: 'Why? ("it should be …, because …")', save: 'Save', removeView: 'Remove my view', cancel: 'Cancel', pickSize: 'Pick a size',
   // delphi
   delivs: 'Deliverables', edit: 'Edit', dListMod: 'Click a deliverable to take the whole group there.', dListP: 'The moderator leads; you can look at other items too.',
@@ -267,7 +264,7 @@ en: {
   needRoleRow: 'Add at least one role', finalSaved: 'Final estimate saved', rolePrompt: 'Your role:',
   // summary
   sumT: n => 'Summary · ' + n, copyOutline: 'Copy impact map as text', csv: 'Download CSV', impactMap: 'Impact map', emptyMap: 'Empty.', delEst: 'Deliverables &amp; estimates',
-  deliverable: 'Deliverable', size: 'Size', owner: 'Owner', expMD: 'Expected MD', rangeOP: 'Range (O – P)', draft: 'draft',
+  deliverable: 'Deliverable', size: 'Size', expMD: 'Expected MD', rangeOP: 'Range (O – P)', draft: 'draft',
   sumNote: 'Expected = (O + 4M + P) / 6 per role. Saved final estimates in black; averages of visible, not yet saved estimates in grey italics.',
   csvPath: 'Path', csvMagic: 'Magic size', csvTotal: 'Total', csvSaved: 'Final saved', yes: 'yes', no: 'no',
   roles: ['Developer', 'Mobile engineer', 'QA', 'Architect', 'Security'],
@@ -295,7 +292,7 @@ pl: {
   f_full: 'Pełny przebieg: Impact Mapping → Magic Estimation → Wide-band Delphi', f_impact: 'Tylko Impact Mapping', f_magic: 'Tylko Magic Estimation', f_delphi: 'Tylko Wide-band Delphi', f_md: 'Magic Estimation → Wide-band Delphi', f_im: 'Impact Mapping → Magic Estimation',
   nGroups: 'Liczba grup', create: 'Utwórz nową sesję', yourSessions: 'Twoje sesje', openDash: 'Otwórz panel', how: 'Jak to działa',
   how1: 'Na podstawie case’u każda grupa ustala cel, aktorów, wpływ, jaki każdy aktor ma wywrzeć, i produkty, które go wspierają — razem, na jednej tablicy na żywo.',
-  how2: 'Produkty są rozdawane losowo. Każdy w ciszy przypisuje swoim kartom rozmiar, a moderator odsłania tablicę. Runda 2: ukryte opinie „widzę to jako…”. Runda 3: uzgodnienie ostatecznych rozmiarów i tego, kto bierze każdy produkt.',
+  how2: 'Produkty są rozdawane losowo. Każdy w ciszy przypisuje swoim kartom rozmiar, a moderator odsłania tablicę. Runda 2: ukryte opinie „widzę to jako…”. Runda 3: uzgodnienie ostatecznych rozmiarów.',
   how3: 'Po jednym produkcie: każda rola podaje osobodni w wariancie optymistycznym, najbardziej prawdopodobnym i pesymistycznym. Różnice powyżej progu są wyróżnione, a facylitator poprawia i zapisuje ostateczną tabelę.',
   code5: 'Kod ma 5 znaków', groupN: n => 'Grupa ' + n,
   facNeedT: 'Potrzebny link facylitatora', facNeedB: c => `Ten panel otwiera się z linku facylitatora sesji ${c}.`, joinAsP: 'Dołącz jako uczestnik', joinAsPT: 'Dołącz do tej grupy jako uczestnik w tej karcie',
@@ -327,23 +324,22 @@ pl: {
   tidyQ: 'Ułożyć wszystkie notatki w drzewo, kolumna po kolumnie?', delSubQ: (x, n) => `Usunąć ${x} razem z notatkami pod nią (${n})?`, delQ: x => `Usunąć ${x}?`, thisNote: 'tę notatkę',
   delivsN: n => `Produkty (${n})`, close: 'Zamknij', itemsHelp: 'Produkty pochodzą z mapy wpływu. Dodaj je tutaj, jeśli estymujecie bez mapy albo gdy znajdziecie brakujący element.',
   newItem: 'Nowy produkt', addBtn: 'Dodaj', noDelivs: 'Brak produktów.', delItemQ: 'Usunąć ten produkt i jego estymaty?',
-  mr1: 'Ciche sortowanie', mr2: 'Inne zdanie', mr3: 'Uzgodnienie i podział',
+  mr1: 'Ciche sortowanie', mr2: 'Inne zdanie', mr3: 'Uzgodnienie',
   mr1d: 'Każda osoba dostaje losową część produktów. W ciszy przeciągnij każdą swoją kartę do kolumny z rozmiarem (albo wybierz rozmiar na karcie). Estymaty są ukryte, dopóki moderator ich nie pokaże.',
   mr2d: 'Przyjrzyj się odsłoniętej tablicy. Jeśli widzisz kartę inaczej, dodaj swoje zdanie: „widzę to jako …, bo …”. Opinie są ukryte, dopóki moderator ich nie pokaże.',
-  mr3d: 'Omówcie karty z opiniami, a potem uzgodnijcie ostateczny rozmiar każdego produktu (przeciągając karty między kolumnami) i to, kto go weźmie.',
+  mr3d: 'Omówcie karty z opiniami, a potem uzgodnijcie ostateczny rozmiar każdego produktu (przeciągając karty między kolumnami).',
   hideEst: '🙈 Ukryj estymaty', showEst: '👁 Pokaż estymaty', hideOp: '🙈 Ukryj opinie', showOp: '👁 Pokaż opinie', roundN: n => 'Runda ' + n,
-  deal: '🎲 Rozdaj karty', suggest: 'Zaproponuj podział', finish: '🔒 Zakończ', unlock: '🔓 Odblokuj',
+  deal: '🎲 Rozdaj karty', finish: '🔒 Zakończ', unlock: '🔓 Odblokuj',
   st1: (pl, tot, dealt, vis, hid) => `Rozłożone karty: <b>${pl}</b> z ${tot} · ${dealt ? 'rozdane karty: ' + dealt : 'karty jeszcze nie są rozdane'}${vis ? ' · 👁 estymaty widoczne' : ` · 🙈 estymaty ukryte — widzisz tylko swoje karty${hid ? ` (rozłożone przez innych: ${hid})` : ''}`}`,
   st2: (ops, vis) => `Opinie: <b>${ops}</b> · ${vis ? '👁 opinie widoczne' : '🙈 opinie ukryte — widzisz tylko swoje'}`,
-  st3: (sz, tot, own, lock) => `Z rozmiarem: <b>${sz}</b> z ${tot} · z właścicielem: <b>${own}</b>${lock ? ' · 🔒 zakończone' : ''}`,
+  st3: (sz, tot, lock) => `Z rozmiarem: <b>${sz}</b> z ${tot}${lock ? ' · 🔒 zakończone' : ''}`,
   noDelivsT: 'Brak produktów', noDelivsB: (imp, mod) => `${imp ? 'Najpierw dodajcie produkty na tablicy Impact Mapping' : 'Moderator dodaje produkty do estymacji'}${mod ? ' albo dodaj je tutaj.' : '.'}`, addDelivs: 'Dodaj produkty',
   yourCards: n => `Twoje karty (${n})`, allPlaced: 'Wszystkie Twoje karty są rozłożone ✔ — nadal możesz przenosić je między kolumnami.', waitDeal: 'Czekamy, aż moderator rozda karty.',
-  notPlaced: 'Nierozłożone', notSized: 'Bez rozmiaru', sizeOpt: 'rozmiar…', ownerOpt: 'właściciel…', dealtTo: n => 'Karta dla: ' + n, you: 'Ty',
+  notPlaced: 'Nierozłożone', notSized: 'Bez rozmiaru', sizeOpt: 'rozmiar…', dealtTo: n => 'Karta dla: ' + n, you: 'Ty',
   hiddenOps: n => `🔒 ukryte opinie: ${n}`, editView: 'Zmień moje zdanie', seeAs: 'Widzę to jako…',
-  loadLine: (nm, n, b) => `<b>${nm}</b> · produkty: ${n}${b ? ' · ' + b : ''}`,
   onlyOwn: 'W rundzie 1 możesz rozkładać tylko swoje karty.', nobodyYet: 'Nikt jeszcze nie dołączył do tej grupy.', noToDeal: 'Brak produktów do rozdania.',
   dealUnQ: n => `Rozdać nierozdane karty (${n}) osobom, które mają ich najmniej? (Anuluj = zostaw bez zmian.)`, redealQ: 'Rozdać wszystkie karty od nowa, losowo? Rozłożone już rozmiary zostaną.',
-  dealtToast: n => `Karty rozdane (osoby: ${n})`, replaceOwnersQ: 'Zastąpić obecnych właścicieli zrównoważoną propozycją?',
+  dealtToast: n => `Karty rozdane (osoby: ${n})`,
   howSee: 'Jak to widzisz?', r1est: 'Estymata z rundy 1:', why: 'Dlaczego? („powinno być …, bo …”)', save: 'Zapisz', removeView: 'Usuń moje zdanie', cancel: 'Anuluj', pickSize: 'Wybierz rozmiar',
   delivs: 'Produkty', edit: 'Edytuj', dListMod: 'Kliknij produkt, aby przenieść tam całą grupę.', dListP: 'Prowadzi moderator; możesz też podejrzeć inne produkty.',
   groupIsHere: 'tu jest grupa', nEst: n => `estymaty: ${n}`, prev: '◀ Poprzedni', next: 'Następny ▶',
@@ -361,7 +357,7 @@ pl: {
   againQ: r => `Rozpocząć rundę ${r} dla tego produktu? Obecne estymaty zostaną zachowane do porównania, a wszyscy estymują ponownie, w ukryciu.`,
   needRoleRow: 'Dodaj co najmniej jedną rolę', finalSaved: 'Zapisano ostateczną estymatę', rolePrompt: 'Twoja rola:',
   sumT: n => 'Podsumowanie · ' + n, copyOutline: 'Kopiuj mapę wpływu jako tekst', csv: 'Pobierz CSV', impactMap: 'Mapa wpływu', emptyMap: 'Pusta.', delEst: 'Produkty i estymaty',
-  deliverable: 'Produkt', size: 'Rozmiar', owner: 'Właściciel', expMD: 'Oczekiwane MD', rangeOP: 'Zakres (O – P)', draft: 'roboczo',
+  deliverable: 'Produkt', size: 'Rozmiar', expMD: 'Oczekiwane MD', rangeOP: 'Zakres (O – P)', draft: 'roboczo',
   sumNote: 'Oczekiwana = (O + 4M + P) / 6 dla każdej roli. Zapisane ostateczne estymaty na czarno; średnie z widocznych, jeszcze niezapisanych estymat szarą kursywą.',
   csvPath: 'Ścieżka', csvMagic: 'Rozmiar Magic', csvTotal: 'Suma', csvSaved: 'Zapisane', yes: 'tak', no: 'nie',
   roles: ['Programista', 'Inżynier mobile', 'Tester (QA)', 'Architekt', 'Bezpieczeństwo'],
@@ -954,14 +950,14 @@ function renderMagic() {
     const visBtn = r < 3 ? `<button class="btn sm ghost" data-act="mvis">${vis[r] ? t(r === 1 ? 'hideEst' : 'hideOp') : t(r === 1 ? 'showEst' : 'showOp')}</button>` : '';
     ctl = (r === 1 ? `<button class="btn sm ghost" data-act="items">${t('delivsN', items.length)}</button><button class="btn sm y" data-act="deal">${t('deal')}</button>` : `<button class="btn sm ghost" data-act="mround" data-r="${r - 1}">◀ ${t('roundN', r - 1)}</button>`)
       + visBtn
-      + (r < 3 ? `<button class="btn sm" data-act="mround" data-r="${r + 1}">${t('roundN', r + 1)} ▶</button>` : `<button class="btn sm ghost" data-act="msuggest" ${locked ? 'disabled' : ''}>${t('suggest')}</button><button class="btn sm ${locked ? 'ghost' : 'y'}" data-act="mlock">${locked ? t('unlock') : t('finish')}</button>`);
+      + (r < 3 ? `<button class="btn sm" data-act="mround" data-r="${r + 1}">${t('roundN', r + 1)} ▶</button>` : `<button class="btn sm ${locked ? 'ghost' : 'y'}" data-act="mlock">${locked ? t('unlock') : t('finish')}</button>`);
   }
   const placed = items.filter(d => est[d] && est[d].size).length;
   const dealt = items.filter(d => own[d]).length;
   let status;
   if (r === 1) status = t('st1', placed, items.length, dealt, visible, items.filter(d => est[d] && est[d].size && own[d] !== pid && est[d].by !== pid).length);
   else if (r === 2) status = t('st2', items.reduce((a, d) => a + Object.values(dis[d] || {}).filter(o => o && o.size).length, 0), vis[2] || fac);
-  else status = t('st3', items.filter(d => finalSize(d)).length, items.length, items.filter(d => fin[d] && fin[d].owner).length, locked);
+  else status = t('st3', items.filter(d => finalSize(d)).length, items.length, locked);
   let html = `<div class="card"><div class="row between"><div class="rsteps">${[1, 2, 3].map(i => `<span class="rstep ${i === r ? 'on' : ''} ${i < r ? 'done' : ''}">${i} · ${t('mr' + i)}</span>`).join('')}</div><div class="row">${ctl}</div></div>
     <p class="muted small" style="margin:10px 0 4px">${t('mr' + r + 'd')}</p><div class="small">${status}</div></div>`;
 
@@ -986,12 +982,10 @@ function renderMagic() {
     const can = !locked && (pid || mod);
     const extra = d => {
       const ch = est[d] && est[d].size && fin[d] && fin[d].size && fin[d].size !== est[d].size ? `<span class="chg">${esc(est[d].size)} → ${esc(fin[d].size)}</span>` : '';
-      return ch + `<select data-chg="mowner" data-d="${d}" ${locked ? 'disabled' : ''}><option value="">${t('ownerOpt')}</option>${ppl.map(([id, p]) => `<option value="${id}" ${fin[d] && fin[d].owner === id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>`;
+      return ch;
     };
     const np = items.filter(d => !finalSize(d));
     html += `<div class="mcols" style="--n:${n + (np.length ? 1 : 0)}">${np.length ? col('', t('notSized'), np, d => ({ drag: can, extra: extra(d), below: opinions(d) }), 'np') : ''}${sizes.map(s => col(s, s, items.filter(d => finalSize(d) === s), d => ({ drag: can, extra: extra(d), below: opinions(d) }))).join('')}</div>`;
-    const load = ppl.map(([id, p]) => { const ds = items.filter(d => fin[d] && fin[d].owner === id); const by = sizes.map(s => [s, ds.filter(d => finalSize(d) === s).length]).filter(([, k]) => k).map(([s, k]) => `${k}×${esc(s)}`).join(', '); return `<span>${t('loadLine', esc(p.name), ds.length, by)}</span>`; });
-    html += `<div class="load">${load.join('')}</div>`;
   }
   keepFocus(() => { c.innerHTML = html; });
 }
@@ -1025,17 +1019,6 @@ function deal() {
   }
   DB.set(GP('magic/owner'), owner);
   toast(t('dealtToast', ppl.length));
-}
-function suggestDistribution() {
-  const g = grp(), M = g.magic || {}, items = delivs(g), sizes = sizesOf(), fin = M.final || {}, est = M.est || {};
-  const ppl = peopleOf(g).map(([id]) => id);
-  if (!ppl.length) return;
-  if (items.some(d => fin[d] && fin[d].owner) && !confirm(t('replaceOwnersQ'))) return;
-  const w = d => { const i = sizes.indexOf((fin[d] && fin[d].size) || (est[d] && est[d].size)); return i < 0 ? 1 : 2 ** i; };
-  const load = {}; ppl.forEach(p => load[p] = 0);
-  const upd = {};
-  items.slice().sort((a, b) => w(b) - w(a)).forEach(d => { const p = shuffle(ppl).sort((a, b) => load[a] - load[b])[0]; load[p] += w(d); upd[`${d}/owner`] = p; });
-  DB.update(GP('magic/final'), upd);
 }
 function openOpinion(d) {
   const g = grp(), M = g.magic || {}, nodes = validNodes(g), pid = me(), sizes = sizesOf();
@@ -1194,8 +1177,7 @@ function summaryData() {
     else if ((D.vis && D.vis[d]) || fac) { const by = estimatesByRole(d); per = Object.entries(by).map(([role, l]) => ({ role, o: avg(l.map(e => num(e.o))), m: avg(l.map(e => num(e.m))), p: avg(l.map(e => num(e.p))) })); }
     else per = [];
     per.forEach(r => roleSet.add(r.role));
-    const owner = M.final && M.final[d] && M.final[d].owner;
-    return { d, text: nodes[d].text || '', path: pathOf(d, nodes), size: magicSize(g, d) || '', owner: owner ? nameOf(owner) : '', saved, per,
+    return { d, text: nodes[d].text || '', path: pathOf(d, nodes), size: magicSize(g, d) || '', saved, per,
       tot: { o: sum(per.map(r => r.o)), m: sum(per.map(r => r.m)), p: sum(per.map(r => r.p)), e: sum(per.map(r => pert(r))) } };
   });
   return { rows, roles: roleOrder([...roleSet]) };
@@ -1209,9 +1191,9 @@ function renderSummary() {
   const hasMagic = mods.includes('magic');
   let html = `<div class="card"><div class="row between"><h2 style="margin:0">${t('sumT', esc(g.name))}</h2><div class="row"><button class="btn sm ghost" data-act="copyoutline">${t('copyOutline')}</button><button class="btn sm y" data-act="csv">${t('csv')}</button></div></div></div>`;
   if (mods.includes('impact')) html += `<div class="card"><h3>${t('impactMap')}</h3><div class="tree">${roots.length ? `<ul>${roots.map(li).join('')}</ul>` : `<p class="muted">${t('emptyMap')}</p>`}</div></div>`;
-  html += `<div class="card"><h3>${t('delEst')}</h3><div style="overflow-x:auto"><table><tr><th>#</th><th>${t('deliverable')}</th>${hasMagic ? `<th>${t('size')}</th><th>${t('owner')}</th>` : ''}${roles.map(r => `<th class="num">${esc(r)}</th>`).join('')}<th class="num">${t('expMD')}</th><th class="num">${t('rangeOP')}</th></tr>
-    ${rows.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.text)}</b>${r.path ? `<div class="small muted">${esc(r.path)}</div>` : ''}</td>${hasMagic ? `<td>${r.size ? `<span class="sizeb">${esc(r.size)}</span>` : '–'}</td><td class="small">${esc(r.owner) || '–'}</td>` : ''}${roles.map(role => { const x = r.per.find(p => p.role === role); return `<td class="num" ${r.saved ? '' : 'style="font-style:italic;color:var(--muted)"'}>${x ? fmt(pert(x)) : ''}</td>`; }).join('')}<td class="num"><b>${fmt(r.tot.e)}</b>${r.per.length && !r.saved ? ` <span class="small muted">${t('draft')}</span>` : ''}</td><td class="num small">${r.tot.o != null ? fmt(r.tot.o) + ' – ' + fmt(r.tot.p) : ''}</td></tr>`).join('')}
-    <tr class="tot"><td></td><td>${t('total')}</td>${hasMagic ? '<td></td><td></td>' : ''}${roles.map(role => `<td class="num">${fmt(roleTot(role))}</td>`).join('')}<td class="num">${fmt(grand.e)}</td><td class="num">${grand.o != null ? fmt(grand.o) + ' – ' + fmt(grand.p) : ''}</td></tr></table></div>
+  html += `<div class="card"><h3>${t('delEst')}</h3><div style="overflow-x:auto"><table><tr><th>#</th><th>${t('deliverable')}</th>${hasMagic ? `<th>${t('size')}</th>` : ''}${roles.map(r => `<th class="num">${esc(r)}</th>`).join('')}<th class="num">${t('expMD')}</th><th class="num">${t('rangeOP')}</th></tr>
+    ${rows.map((r, i) => `<tr><td>${i + 1}</td><td><b>${esc(r.text)}</b>${r.path ? `<div class="small muted">${esc(r.path)}</div>` : ''}</td>${hasMagic ? `<td>${r.size ? `<span class="sizeb">${esc(r.size)}</span>` : '–'}</td>` : ''}${roles.map(role => { const x = r.per.find(p => p.role === role); return `<td class="num" ${r.saved ? '' : 'style="font-style:italic;color:var(--muted)"'}>${x ? fmt(pert(x)) : ''}</td>`; }).join('')}<td class="num"><b>${fmt(r.tot.e)}</b>${r.per.length && !r.saved ? ` <span class="small muted">${t('draft')}</span>` : ''}</td><td class="num small">${r.tot.o != null ? fmt(r.tot.o) + ' – ' + fmt(r.tot.p) : ''}</td></tr>`).join('')}
+    <tr class="tot"><td></td><td>${t('total')}</td>${hasMagic ? '<td></td>' : ''}${roles.map(role => `<td class="num">${fmt(roleTot(role))}</td>`).join('')}<td class="num">${fmt(grand.e)}</td><td class="num">${grand.o != null ? fmt(grand.o) + ' – ' + fmt(grand.p) : ''}</td></tr></table></div>
     <p class="small muted">${t('sumNote')}</p></div>`;
   c.innerHTML = html;
 }
@@ -1219,9 +1201,9 @@ function downloadCSV() {
   const g = grp(), { rows, roles } = summaryData();
   const q = v => { const s = v == null ? '' : String(v); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const n = v => v == null ? '' : String(Math.round(v * 10) / 10);
-  const head = ['#', t('deliverable'), t('csvPath'), t('csvMagic'), t('owner'), ...roles.flatMap(r => [`${r} O`, `${r} M`, `${r} P`, `${r} ${t('exp')}`]), `${t('csvTotal')} O`, `${t('csvTotal')} M`, `${t('csvTotal')} P`, `${t('csvTotal')} ${t('exp')}`, t('csvSaved')];
+  const head = ['#', t('deliverable'), t('csvPath'), t('csvMagic'), ...roles.flatMap(r => [`${r} O`, `${r} M`, `${r} P`, `${r} ${t('exp')}`]), `${t('csvTotal')} O`, `${t('csvTotal')} M`, `${t('csvTotal')} P`, `${t('csvTotal')} ${t('exp')}`, t('csvSaved')];
   const lines = [head.map(q).join(',')];
-  rows.forEach((r, i) => lines.push([i + 1, r.text, r.path, r.size, r.owner, ...roles.flatMap(role => { const x = r.per.find(p => p.role === role); return x ? [n(x.o), n(x.m), n(x.p), n(pert(x))] : ['', '', '', '']; }), n(r.tot.o), n(r.tot.m), n(r.tot.p), n(r.tot.e), r.saved ? t('yes') : t('no')].map(q).join(',')));
+  rows.forEach((r, i) => lines.push([i + 1, r.text, r.path, r.size, ...roles.flatMap(role => { const x = r.per.find(p => p.role === role); return x ? [n(x.o), n(x.m), n(x.p), n(pert(x))] : ['', '', '', '']; }), n(r.tot.o), n(r.tot.m), n(r.tot.p), n(r.tot.e), r.saved ? t('yes') : t('no')].map(q).join(',')));
   const blob = new Blob(['﻿' + lines.join('\n')], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `scope-lab-${App.code}-${(g.name || App.gid).replace(/[^\wÀ-ſ]+/g, '-')}.csv`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -1292,7 +1274,6 @@ const ACT = {
   mvis() { const M = grp().magic || {}, r = M.round || 1; DB.set(GP(`magic/vis/${r}`), !(M.vis && M.vis[r])); },
   mround(el) { const r = +el.dataset.r; if (r >= 1 && r <= 3) DB.set(GP('magic/round'), r); },
   mlock() { const M = grp().magic || {}; DB.set(GP('magic/locked'), !M.locked); },
-  msuggest: () => suggestDistribution(),
   opinion(el) { openOpinion(el.dataset.d); },
   oppick(el) { App.opSize = el.dataset.s; document.querySelectorAll('#szpick .btn').forEach(b => { b.classList.toggle('y', b.dataset.s === App.opSize); b.classList.toggle('ghost', b.dataset.s !== App.opSize); }); },
   opsave(el) { if (!App.opSize) { toast(t('pickSize')); return; } DB.set(GP(`magic/dis/${el.dataset.d}/${me()}`), { size: App.opSize, note: $('#opnote').value.trim(), at: Date.now() }); closeModal(); },
@@ -1333,7 +1314,6 @@ const CHG = {
   stage(el) { DB.set(GP('stage'), el.value); },
   mod(el) { DB.set(GP('moderator'), el.value || null); },
   msize(el) { moveCard(el.dataset.d, el.value); },
-  mowner(el) { DB.set(GP(`magic/final/${el.dataset.d}/owner`), el.value || null); },
   drole(el) {
     let role = el.value;
     if (role === '__other') { role = (prompt(t('rolePrompt')) || '').trim(); if (!role) { renderTab(); return; } }

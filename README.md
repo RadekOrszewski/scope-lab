@@ -10,14 +10,14 @@ Three techniques, run in order or as separate modules:
 2. **Magic Estimation**: three rounds, led by the group moderator.
    - *Round 1, silent sorting:* deliverables are dealt randomly to the people in the group. Everyone places their cards in size columns (XS, S, L, XXL by default). The moderator hides the estimates, then shows them.
    - *Round 2, challenge:* everyone can leave hidden "I see it as …, because …" opinions on any card. The moderator then shows them.
-   - *Round 3, agree & distribute:* the group drags cards to their final size and assigns an owner to each. "Suggest distribution" balances the workload by card size. Then the moderator finishes the round.
+   - *Round 3, agree:* the group talks through the cards and drags them to their agreed final size. Then the moderator finishes the round.
 3. **Wide-band Delphi**: the group goes through the deliverables one by one. Each person gives optimistic / most likely / pessimistic man-days for their role (Developer, Mobile engineer, QA, Architect, Security, or a role they type in). Estimates stay hidden until the moderator shows them. The table highlights:
    - **red:** a value differs by more than the threshold (30% by default) from another estimate of the same role;
    - **amber:** the range (P − O) / M is above the threshold.
 
    The facilitator or moderator edits the final per-role table and saves it. "Estimate again" starts another Delphi round and keeps the previous numbers for reference.
 
-The **Summary** tab shows the impact map as an outline, plus sizes, owners and per-role expected MD (PERT, (O + 4M + P) / 6) with totals. You can export it as CSV.
+The **Summary** tab shows the impact map as an outline, plus sizes and per-role expected MD (PERT, (O + 4M + P) / 6) with totals. You can export it as CSV.
 
 ## Files
 | File | Purpose |
@@ -58,7 +58,7 @@ groups/{gid}/
   people/{pid}: name, role, seen, joined
   nodes/{id}: type (goal|actor|impact|deliv), text, parent, x, y, by, at
   magic: round, vis/{round}, locked, owner/{d}, est/{d}: size, by,
-         dis/{d}/{pid}: size, note, final/{d}: size, owner
+         dis/{d}/{pid}: size, note, final/{d}: size
   delphi: current, vis/{d}, round/{d}, est/{d}/{pid}: role, o, m, p,
           hist/{d}/r{n}, final/{d}: rows[role, o, m, p, note], at, by
 ```
